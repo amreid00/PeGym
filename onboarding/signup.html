@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Peak — Sign Up</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<link rel="stylesheet" href="../css/theme.css">
+</head>
+<body>
+<div class="app-shell animate-in">
+  <div class="d-flex justify-content-between align-items-center px-4 py-2" style="height:44px">
+    <span class="fw-semibold small">9:41</span><span class="small">📶 🔋</span>
+  </div>
+  <div class="px-4">
+    <a href="../index.html" class="btn btn-outline-peak d-inline-flex align-items-center justify-content-center mb-4" style="width:44px;height:44px;padding:0;border-radius:16px;font-size:20px">‹</a>
+
+    <h1 class="fs-4 fw-bold mb-1">Create Account</h1>
+    <p class="text-muted-peak mb-4">Start your fitness journey today</p>
+
+    <div class="d-grid gap-3 mb-4">
+      <a href="gender.html" class="btn btn-outline-peak">🍎 Continue with Apple</a>
+      <a href="gender.html" class="btn btn-outline-peak">G Continue with Google</a>
+    </div>
+
+    <div class="d-flex align-items-center gap-3 my-4">
+      <hr class="flex-grow-1 border-secondary"><span class="text-muted-peak small">or</span><hr class="flex-grow-1 border-secondary">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label small text-muted-peak">Full Name</label>
+      <input type="text" class="form-control form-control-peak" placeholder="Enter your name" id="signup-name">
+    </div>
+    <div class="mb-3">
+      <label class="form-label small text-muted-peak">Email</label>
+      <input type="email" class="form-control form-control-peak" placeholder="your@email.com">
+    </div>
+    <div class="mb-4">
+      <label class="form-label small text-muted-peak">Password</label>
+      <input type="password" class="form-control form-control-peak" placeholder="Min 8 characters">
+    </div>
+
+    <button class="btn btn-peak w-100 mb-3" onclick="signup()">Sign Up</button>
+    <p class="text-center small">Already have an account? <a href="login.html" class="text-peak text-decoration-none">Log In</a></p>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script src="../js/app.js"></script>
+<script>
+function signup() {
+  App.load();
+  App.state.user.name = document.getElementById('signup-name').value || 'User';
+  App.save();
+  window.location.href = 'gender.html';
+}
+</script>
+</body>
+</html>

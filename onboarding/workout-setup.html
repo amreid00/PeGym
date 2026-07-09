@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Peak — Workout Setup</title>
+<link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+<div class="app-shell animate-in">
+  <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="page-content" style="display:flex;flex-direction:column;min-height:calc(100vh - 44px)">
+    <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-6)">
+      <a href="activity.html" class="back-btn">‹</a>
+    </div>
+    <div class="progress-bar" style="margin-bottom:var(--space-8)">
+      <div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash"></div>
+    </div>
+    <h1 class="text-heading-lg" style="margin-bottom:var(--space-2)">Workout setup</h1>
+    <p class="text-body text-secondary" style="margin-bottom:var(--space-6)">This powers your workout builder</p>
+
+    <!-- Days per week slider -->
+    <div style="margin-bottom:var(--space-6)">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:var(--space-3)">
+        <span class="text-body">Days per week</span>
+        <span class="text-heading text-brand text-numeric" id="days-val">5</span>
+      </div>
+      <input type="range" min="2" max="7" value="5" class="range-slider" oninput="document.getElementById('days-val').textContent=this.value;App.state.user.daysPerWeek=parseInt(this.value);App.save()">
+      <div style="display:flex;justify-content:space-between;margin-top:var(--space-1)" class="text-caption text-tertiary"><span>2</span><span>7</span></div>
+    </div>
+
+    <!-- Session duration slider -->
+    <div style="margin-bottom:var(--space-6)">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:var(--space-3)">
+        <span class="text-body">Session duration</span>
+        <span class="text-heading text-brand text-numeric" id="dur-val">30 min</span>
+      </div>
+      <input type="range" min="15" max="90" step="15" value="30" class="range-slider" oninput="document.getElementById('dur-val').textContent=this.value+' min';App.state.user.duration=parseInt(this.value);App.save()">
+      <div style="display:flex;justify-content:space-between;margin-top:var(--space-1)" class="text-caption text-tertiary"><span>15 min</span><span>90 min</span></div>
+    </div>
+
+    <!-- Equipment -->
+    <p class="text-overline" style="margin-bottom:var(--space-3)">Equipment Access</p>
+    <div class="selection-grid" style="margin-bottom:var(--space-8)">
+      <div class="selection-card" onclick="selectCard(this);App.state.user.equipment='home';App.save()"><div class="icon">🏠</div><div class="label">Home</div></div>
+      <div class="selection-card selected" onclick="selectCard(this);App.state.user.equipment='gym';App.save()"><div class="icon">🏋️</div><div class="label">Gym</div></div>
+    </div>
+
+    <div style="margin-top:auto">
+      <a href="nutrition.html" class="btn btn-primary">Continue</a>
+    </div>
+  </div>
+</div>
+<script src="../js/app.js"></script>
+<script>App.load();</script>
+</body>
+</html>

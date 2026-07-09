@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Peak — Body Metrics</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<link rel="stylesheet" href="../css/theme.css">
+</head>
+<body>
+<div class="app-shell d-flex flex-column animate-in">
+  <div class="d-flex justify-content-between align-items-center px-4 py-2" style="height:44px">
+    <span class="fw-semibold small">9:41</span><span class="small">📶 🔋</span>
+  </div>
+  <div class="px-4 d-flex flex-column flex-grow-1">
+    <a href="age.html" class="btn btn-outline-peak d-inline-flex align-items-center justify-content-center mb-4" style="width:44px;height:44px;padding:0;border-radius:16px;font-size:20px">‹</a>
+
+    <div class="d-flex gap-1 mb-5">
+      <div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash"></div><div class="progress-dash"></div><div class="progress-dash"></div><div class="progress-dash"></div>
+    </div>
+
+    <h1 class="fs-4 fw-bold mb-1">Your body metrics</h1>
+    <p class="text-muted-peak mb-4">Used for BMR & calorie calculations</p>
+
+    <div class="mb-3">
+      <label class="form-label small text-muted-peak">Height (cm)</label>
+      <input type="number" class="form-control form-control-peak" placeholder="175" oninput="App.state.user.height=parseFloat(this.value);recalc();App.save()">
+    </div>
+    <div class="mb-3">
+      <label class="form-label small text-muted-peak">Current Weight (kg)</label>
+      <input type="number" class="form-control form-control-peak" placeholder="75" oninput="App.state.user.weight=parseFloat(this.value);recalc();App.save()">
+    </div>
+
+    <!-- Target weight: suggested result with edit -->
+    <div class="mb-3">
+      <label class="form-label small text-muted-peak">Suggested Target Weight</label>
+      <div class="card-peak card-peak-selected p-3 rounded-peak d-flex align-items-center justify-content-between">
+        <div>
+          <span class="fs-4 fw-bold" id="target-val">70</span>
+          <span class="text-muted-peak"> kg</span>
+        </div>
+        <button class="btn btn-sm btn-outline-peak" style="height:32px;font-size:13px" onclick="document.getElementById('target-edit').classList.toggle('d-none');document.getElementById('target-edit').focus()">Edit</button>
+      </div>
+      <input type="number" class="form-control form-control-peak mt-2 d-none" id="target-edit" placeholder="Enter target" oninput="App.state.user.targetWeight=parseFloat(this.value);document.getElementById('target-val').textContent=this.value;App.save()">
+      <div class="form-text text-muted-peak mt-1" style="font-size:11px">Based on healthy BMI. Tap edit to override.</div>
+    </div>
+
+    <div class="mt-auto pb-4">
+      <a href="goal.html" class="btn btn-peak w-100">Continue</a>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script src="../js/app.js"></script>
+<script>
+App.load();
+function recalc() {
+  const t = App.calcTargetWeight();
+  document.getElementById('target-val').textContent = t;
+}
+</script>
+</body>
+</html>
