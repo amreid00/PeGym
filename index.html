@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/theme.css">
 </head>
 <body>
+<button class="theme-toggle" id="themeToggle" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i></button>
 <div class="app-shell" id="app">
 
 <!-- ======== WELCOME ======== -->
@@ -833,6 +834,17 @@ function goTo(id) {
 }
 
 // Theme toggle
+function toggleTheme() {
+  const html = document.documentElement;
+  const btn = document.getElementById('themeToggle');
+  if (html.getAttribute('data-theme') === 'dark') {
+    html.removeAttribute('data-theme');
+    btn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+  } else {
+    html.setAttribute('data-theme', 'dark');
+    btn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+  }
+}
 
 // Feed filter
 function filterFeed(type, el) {
