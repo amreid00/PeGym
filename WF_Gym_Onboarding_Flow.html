@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Peak — Gym App</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --brand: #8FA600;
+  --brand-button: #D1FF00;
+  --brand-on-brand: #000000;
+  --brand-muted: rgba(143, 166, 0, 0.14);
+  --background: #FFFFFF;
+  --surface: #F2F2F7;
+  --border: rgba(60, 60, 67, 0.12);
+  --separator: rgba(60, 60, 67, 0.08);
+  --text-primary: #000000;
+  --text-secondary: rgba(60, 60, 67, 0.6);
+  --text-tertiary: rgba(60, 60, 67, 0.3);
+  --success: #34C759;
+  --warning: #FF9500;
+  --danger: #FF3B30;
+  --xs: 4px;
+  --sm: 8px;
+  --md12: 12px;
+  --md: 16px;
+  --lg20: 20px;
+  --lg: 24px;
+  --xl: 32px;
+  --xl40: 40px;
+  --xxl: 48px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --brand: #D1FF00; --brand-button: #D1FF00; --brand-on-brand: #000000; --brand-muted: rgba(209,255,0,0.14); --background: #000000; --surface: #1C1C1E; --border: rgba(255,255,255,0.12); --separator: rgba(255,255,255,0.08); --text-primary: #FFFFFF; --text-secondary: rgba(235,235,245,0.6); --text-tertiary: rgba(235,235,245,0.3); --success: #30D158; --warning: #FF9F0A; --danger: #FF453A; }
+}
+[data-theme="dark"] { --brand: #D1FF00; --brand-button: #D1FF00; --brand-on-brand: #000000; --brand-muted: rgba(209,255,0,0.14); --background: #000000; --surface: #1C1C1E; --border: rgba(255,255,255,0.12); --separator: rgba(255,255,255,0.08); --text-primary: #FFFFFF; --text-secondary: rgba(235,235,245,0.6); --text-tertiary: rgba(235,235,245,0.3); --success: #30D158; --warning: #FF9F0A; --danger: #FF453A; }
+[data-theme="light"] { --brand: #8FA600; --brand-button: #D1FF00; --brand-on-brand: #000000; --brand-muted: rgba(143,166,0,0.14); --background: #FFFFFF; --surface: #F2F2F7; --border: rgba(60,60,67,0.12); --separator: rgba(60,60,67,0.08); --text-primary: #000000; --text-secondary: rgba(60,60,67,0.6); --text-tertiary: rgba(60,60,67,0.3); --success: #34C759; --warning: #FF9500; --danger: #FF3B30; }
+</style>
+<style>
+body { font-family: var(--font); background: var(--surface); color: var(--text-primary); min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; -webkit-font-smoothing: antialiased; }
+.phone-frame { width: 375px; min-height: 812px; position: relative; overflow: hidden; background: var(--background); border-radius: 40px; box-shadow: 0 0 0 8px var(--border), 0 8px 40px rgba(0,0,0,0.12); margin: 24px 0; }
+.screen { display: none; flex-direction: column; min-height: 812px; padding: 60px var(--md) var(--xl); position: relative; background: var(--background); }
+.screen.active { display: flex; animation: fadeIn 0.25s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.status-bar { position: absolute; top: 0; left: 0; right: 0; height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--lg20); font-size: 15px; font-weight: 600; z-index: 10; color: var(--text-primary); }
+.status-bar .icons { display: flex; gap: var(--xs); align-items: center; }
+</style>
+<style>
+.progress-bar { display: flex; gap: var(--xs); margin-bottom: var(--xl); margin-top: var(--xl); }
+.progress-dash { flex: 1; height: 4px; border-radius: 2px; background: var(--border); transition: background 0.3s ease; }
+.progress-dash.filled { background: var(--brand-button); }
+.back-btn { position: absolute; top: 54px; left: var(--md); width: 44px; height: 44px; border-radius: var(--radius-xl); background: var(--surface); border: none; color: var(--text-primary); font-size: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 5; }
+.screen-title { font-size: 28px; font-weight: 600; line-height: 1.2; margin-bottom: var(--sm); letter-spacing: -0.3px; }
+.screen-subtitle { font-size: 15px; color: var(--text-secondary); line-height: 1.5; margin-bottom: var(--xl); }
+.section-header { font-size: 11px; font-weight: 500; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: var(--sm); }
+.input-group { margin-bottom: var(--md); }
+.input-group label { display: block; font-size: 13px; color: var(--text-secondary); margin-bottom: var(--xs); font-weight: 500; }
+.input-field { width: 100%; height: 48px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 0 var(--md); font-size: 17px; color: var(--text-primary); outline: none; transition: border-color 0.2s; font-family: var(--font); }
+.input-field:focus { border-color: var(--brand); }
+.input-field::placeholder { color: var(--text-tertiary); }
+</style>
+<style>
+.select-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--md12); margin-bottom: var(--lg); }
+.select-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: var(--lg20) var(--md); text-align: center; cursor: pointer; transition: all 0.2s; }
+.select-card.selected { border-color: var(--brand); background: var(--brand-muted); }
+.select-card .card-icon { font-size: 28px; margin-bottom: var(--sm); }
+.select-card .card-label { font-size: 15px; font-weight: 500; }
+.select-list { display: flex; flex-direction: column; gap: var(--md12); margin-bottom: var(--lg); }
+.select-row { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: var(--md) var(--lg20); display: flex; align-items: center; gap: var(--md12); cursor: pointer; transition: all 0.2s; min-height: 56px; }
+.select-row.selected { border-color: var(--brand); background: var(--brand-muted); }
+.select-row .row-icon { font-size: 20px; }
+.select-row .row-label { font-size: 17px; font-weight: 400; flex: 1; }
+.select-row .row-check { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--border); transition: all 0.2s; display: flex; align-items: center; justify-content: center; }
+.select-row.selected .row-check { background: var(--brand-button); border-color: var(--brand-button); }
+.select-row.selected .row-check::after { content: '✓'; color: var(--brand-on-brand); font-size: 13px; font-weight: 700; }
+</style>
+<style>
+.chip-grid { display: flex; flex-wrap: wrap; gap: var(--sm); margin-bottom: var(--lg); }
+.chip { padding: 10px 18px; border-radius: var(--radius-full); background: var(--surface); border: 1.5px solid var(--border); font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s; color: var(--text-primary); }
+.chip.selected { border-color: var(--brand); background: var(--brand-muted); color: var(--brand); }
+.slider-container { margin-bottom: var(--lg); }
+.slider-label { display: flex; justify-content: space-between; margin-bottom: var(--md12); font-size: 15px; }
+.slider-label .value { color: var(--brand); font-weight: 700; font-size: 22px; }
+.slider-track { width: 100%; height: 6px; background: var(--border); border-radius: 3px; position: relative; cursor: pointer; }
+.slider-fill { height: 100%; background: var(--brand); border-radius: 3px; }
+.slider-thumb { width: 24px; height: 24px; background: var(--brand-button); border-radius: 50%; position: absolute; top: -9px; box-shadow: 0 2px 8px rgba(143,166,0,0.3); border: 2px solid var(--brand-on-brand); }
+.btn-primary { width: 100%; height: 52px; background: var(--brand-button); border: none; border-radius: var(--radius-lg); font-size: 17px; font-weight: 600; color: var(--brand-on-brand); cursor: pointer; margin-top: auto; transition: opacity 0.2s; font-family: var(--font); }
+.btn-primary:hover { opacity: 0.9; }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-secondary { width: 100%; height: 52px; background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-lg); font-size: 17px; font-weight: 500; color: var(--text-primary); cursor: pointer; margin-top: var(--md12); font-family: var(--font); }
+</style>
+<style>
+.social-btns { display: flex; flex-direction: column; gap: var(--md12); margin-bottom: var(--lg); }
+.btn-social { width: 100%; height: 52px; border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--surface); display: flex; align-items: center; justify-content: center; gap: var(--md12); font-size: 17px; font-weight: 500; color: var(--text-primary); cursor: pointer; font-family: var(--font); }
+.divider { display: flex; align-items: center; gap: var(--md); margin: var(--lg) 0; color: var(--text-tertiary); font-size: 13px; }
+.divider::before, .divider::after { content: ''; flex: 1; height: 0.5px; background: var(--border); }
+.link-text { text-align: center; font-size: 15px; color: var(--text-secondary); margin-top: var(--md); }
+.link-text a { color: var(--brand); text-decoration: none; font-weight: 500; }
+.toggle-row { display: flex; align-items: center; justify-content: space-between; padding: var(--md) 0; border-bottom: 0.5px solid var(--border); }
+.toggle-row .toggle-label { font-size: 17px; }
+.toggle-switch { width: 51px; height: 31px; border-radius: 16px; background: var(--border); position: relative; cursor: pointer; transition: background 0.2s; }
+.toggle-switch.on { background: var(--brand); }
+.toggle-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: white; transition: transform 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+.toggle-switch.on::after { transform: translateX(20px); }
+.time-cards { display: flex; gap: var(--md12); margin-bottom: var(--lg); }
+.time-card { flex: 1; background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: var(--md) var(--sm); text-align: center; cursor: pointer; transition: all 0.2s; }
+.time-card.selected { border-color: var(--brand); background: var(--brand-muted); }
+.time-card .time-icon { font-size: 24px; margin-bottom: var(--xs); }
+.time-card .time-label { font-size: 13px; font-weight: 500; }
+.unit-toggle { display: flex; background: var(--surface); border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border); }
+.unit-btn { padding: var(--sm) 14px; font-size: 14px; font-weight: 600; background: transparent; border: none; color: var(--text-secondary); cursor: pointer; font-family: var(--font); transition: all 0.2s; }
+.unit-btn.active { background: var(--brand-button); color: var(--brand-on-brand); border-radius: var(--radius-md); }
+</style>
+<style>
+.hero-section { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.hero-icon { font-size: 80px; margin-bottom: var(--lg); }
+.hero-title { font-size: 34px; font-weight: 700; margin-bottom: var(--md12); letter-spacing: -0.5px; }
+.hero-subtitle { font-size: 17px; color: var(--text-secondary); line-height: 1.5; max-width: 280px; }
+.privacy-text { font-size: 12px; color: var(--text-tertiary); text-align: center; margin-top: var(--md); line-height: 1.4; }
+.glass-card { background: var(--surface); border-radius: var(--radius-lg); padding: var(--md); margin-top: var(--md); border: 0.5px solid var(--border); }
+.tab-bar { position: absolute; bottom: 0; left: 0; right: 0; height: 84px; background: var(--background); border-top: 0.5px solid var(--border); display: flex; align-items: flex-start; justify-content: space-around; padding-top: var(--sm); }
+.tab-item { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10px; color: var(--text-tertiary); min-width: 56px; padding: var(--xs); cursor: pointer; transition: color 0.2s; }
+.tab-item.active { color: var(--brand); }
+.tab-item .tab-icon { font-size: 24px; }
+.tab-item .tab-add { width: 48px; height: 32px; background: var(--brand-button); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; font-size: 22px; color: var(--brand-on-brand); font-weight: 600; }
+/* Hide scrollbar for stories */
+::-webkit-scrollbar { width: 0; height: 0; }
+</style>
+</head>
+<body>
+<button id="theme-toggle" onclick="toggleTheme()" style="position:fixed;top:16px;right:16px;z-index:9999;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(0,0,0,0.08);">🌙</button>
+<div class="phone-frame" id="app">
+<!-- ========== ONBOARDING SCREENS ========== -->
+<!-- SCREEN: Welcome -->
+<div class="screen active" id="screen-welcome">
+  <div class="status-bar"><span class="time">9:41</span><span class="icons">📶 🔋</span></div>
+  <div class="hero-section">
+    <div class="hero-icon">🍐</div>
+    <h1 class="hero-title">Peak</h1>
+    <p class="hero-subtitle">AI-powered workouts, smart nutrition tracking, and your path to peak performance.</p>
+  </div>
+  <button class="btn-primary" onclick="goTo('signup')">Get Started</button>
+  <button class="btn-secondary" onclick="goTo('login')">I already have an account</button>
+  <p class="privacy-text">By continuing, you agree to our Terms & Privacy Policy</p>
+</div>
+
+<!-- SCREEN: Sign Up -->
+<div class="screen" id="screen-signup">
+  <div class="status-bar"><span class="time">9:41</span><span class="icons">📶 🔋</span></div>
+  <div class="back-btn" onclick="goTo('welcome')">‹</div>
+  <div style="margin-top:var(--xl)">
+    <h1 class="screen-title">Create Account</h1>
+    <p class="screen-subtitle">Start your fitness journey today</p>
+  </div>
+  <div class="social-btns">
+    <button class="btn-social" onclick="goTo('onboard-gender')">🍎 Continue with Apple</button>
+    <button class="btn-social" onclick="goTo('onboard-gender')">G Continue with Google</button>
+  </div>
+  <div class="divider">or</div>
+  <div class="input-group"><label>Full Name</label><input class="input-field" type="text" placeholder="Enter your name" id="signup-name"></div>
+  <div class="input-group"><label>Email</label><input class="input-field" type="email" placeholder="your@email.com" id="signup-email"></div>
+  <div class="input-group"><label>Password</label><input class="input-field" type="password" placeholder="Min 8 characters" id="signup-pass"></div>
+  <button class="btn-primary" onclick="goTo('onboard-gender')" style="margin-top:var(--lg)">Sign Up</button>
+  <p class="link-text">Already have an account? <a href="#" onclick="goTo('login')">Log In</a></p>
+</div>
+
+<!-- SCREEN: Log In -->
+<div class="screen" id="screen-login">
+  <div class="status-bar"><span class="time">9:41</span><span class="icons">📶 🔋</span></div>
+  <div class="back-btn" onclick="goTo('welcome')">‹</div>
+  <div style="margin-top:var(--xl)">
+    <h1 class="screen-title">Welcome Back</h1>
+    <p class="screen-subtitle">Log in to continue your progress</p>
+  </div>
+  <div class="social-btns">
+    <button class="btn-social" onclick="goTo('dashboard')">🍎 Continue with Apple</button>
+    <button class="btn-social" onclick="goTo('dashboard')">G Continue with Google</button>
+  </div>
+  <div class="divider">or</div>
+  <div class="input-group"><label>Email</label><input class="input-field" type="email" placeholder="your@email.com"></div>
+  <div class="input-group"><label>Password</label><input class="input-field" type="password" placeholder="Enter password"></div>
+  <p style="text-align:right;margin-bottom:var(--lg)"><a href="#" style="color:var(--brand);font-size:14px;text-decoration:none;font-weight:500">Forgot password?</a></p>
+  <button class="btn-primary" onclick="goTo('dashboard')">Log In</button>
+  <p class="link-text">Don't have an account? <a href="#" onclick="goTo('signup')">Sign Up</a></p>
+</div>
+
+<!-- SCREEN: Gender -->
+<div class="screen" id="screen-onboard-gender">
+  <div class="status-bar"><span class="time">9:41</span><span class="icons">📶 🔋</span></div>
+  <div class="back-btn" onclick="goTo('signup')">‹</div>
+  <div class="progress-bar"><div class="progress-dash filled"></div><div class="progress-dash"></div><div class="progress-dash"></div><div class="progress-dash"></div><div class="progress-dash"></div><div class="progress-dash"></div><div class="progress-dash"></div></div>
+  <h1 class="screen-title">What's your gender?</h1>
+  <p class="screen-subtitle">This helps us personalize your workouts and nutrition plan</p>
+  <div class="select-grid">
+    <div class="select-card selected" onclick="selectCard(this)"><div class="card-icon">👨</div><div class="card-label">Male</div></div>
+    <div class="select-card" onclick="selectCard(this)"><div class="card-icon">👩</div><div class="card-label">Female</div></div>
+  </div>
+  <button class="btn-primary" onclick="goTo('onboard-age')">Continue</button>
+</div>
+
+<!-- SCREEN: Age -->
+<div class="screen" id="screen-onboard-age">
+  <div class="status-bar"><span class="time">9:41</span><span class="icons">📶 🔋</span></div>
+  <div class="back-btn" onclick="goTo('onboard-gender')">‹</div>
+  <div class="progress-bar"><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash"></div><div class="progress-dash"></div><div class="progress-dash"></div><div class="progress-dash"></div><div class="progress-dash"></div></div>
+  <h1 class="screen-title">How old are you?</h1>
+  <p class="screen-subtitle">Your age helps us calculate accurate calorie targets</p>
+  <div style="display:flex;align-items:center;justify-content:center;margin:var(--xl40) 0">
+    <div style="text-align:center">
+      <div id="age-value" style="font-size:56px;font-weight:600;color:var(--text-primary);font-variant-numeric:tabular-nums">25</div>
+      <div style="font-size:15px;color:var(--text-secondary);margin-top:var(--sm)">years old</div>
+    </div>
+  </div>
+  <div class="slider-container">
+    <input type="range" min="16" max="65" value="25" id="age-slider" style="width:100%;accent-color:var(--brand)" oninput="document.getElementById('age-value').textContent=this.value;app.user.age=parseInt(this.value)">
+  </div>
+  <button class="btn-primary" onclick="goTo('onboard-metrics')">Continue</button>
+</div>
+<!-- SCREEN: Body Metrics -->
+<div class="screen" id="screen-onboard-metrics">
+  <div class="status-bar"><span class="time">9:41</span><span class="icons">📶 🔋</span></div>
+  <div class="back-btn" onclick="goTo('onboard-age')">‹</div>
+  <div class="progress-bar"><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash"></div><div class="progress-dash"></div><div class="progress-dash"></div><div class="progress-dash"></div></div>
+  <h1 class="screen-title">Your body metrics</h1>
+  <p class="screen-subtitle">Used for BMR & calorie calculations</p>
+  <div class="input-group"><label>Height (cm)</label><input class="input-field" type="number" placeholder="175" id="input-height" oninput="app.user.height=parseFloat(this.value);calcTargetWeight()"></div>
+  <div class="input-group"><label>Current Weight (kg)</label><input class="input-field" type="number" placeholder="75" id="input-weight" oninput="app.user.weight=parseFloat(this.value);calcTargetWeight()"></div>
+  <!-- Target Weight — auto-suggested with option to edit -->
+  <div class="input-group">
+    <label>Suggested Target Weight (kg)</label>
+    <div style="display:flex;align-items:center;gap:var(--sm)">
+      <div id="target-display" style="flex:1;height:48px;background:var(--brand-muted);border:1.5px solid var(--brand);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer" onclick="enableTargetEdit()">70 kg</div>
+      <button onclick="enableTargetEdit()" style="height:48px;padding:0 var(--md);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);font-size:14px;font-weight:500;color:var(--text-secondary);cursor:pointer;font-family:var(--font)">Edit</button>
+    </div>
+    <input class="input-field" type="number" placeholder="70" id="input-target" oninput="app.user.targetWeight=parseFloat(this.value);updateTargetDisplay()" style="display:none;margin-top:var(--sm)">
+    <div style="font-size:12px;color:var(--text-tertiary);margin-top:var(--xs)">Based on your height and weight. Tap edit to change.</div>
+  </div>
+  <button class="btn-primary" onclick="goTo('onboard-goal')">Continue</button>
+</div>
+
+<!-- SCREEN: Goal -->
+<div class="screen" id="screen-onboard-goal">
+  <div class="status-bar"><span class="time">9:41</span><span class="icons">📶 🔋</span></div>
+  <div class="back-btn" onclick="goTo('onboard-metrics')">‹</div>
+  <div class="progress-bar"><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash"></div><div class="progress-dash"></div><div class="progress-dash"></div></div>
+  <h1 class="screen-title">What's your goal?</h1>
+  <p class="screen-subtitle">We'll build your plan around this</p>
+  <div class="select-list" id="goal-list">
+    <div class="select-row selected" onclick="selectGoal(this,'lose')"><span class="row-icon">🔥</span><span class="row-label">Lose Weight</span><div class="row-check"></div></div>
+    <div class="select-row" onclick="selectGoal(this,'build')"><span class="row-icon">💪</span><span class="row-label">Build Muscle</span><div class="row-check"></div></div>
+    <div class="select-row" onclick="selectGoal(this,'maintain')"><span class="row-icon">⚡</span><span class="row-label">Stay Fit & Healthy</span><div class="row-check"></div></div>
+    <div class="select-row" onclick="selectGoal(this,'gain')"><span class="row-icon">📈</span><span class="row-label">Gain Weight</span><div class="row-check"></div></div>
+  </div>
+  <button class="btn-primary" onclick="goTo('onboard-activity')">Continue</button>
+</div>
+
+<!-- SCREEN: Activity Level -->
+<div class="screen" id="screen-onboard-activity">
+  <div class="status-bar"><span class="time">9:41</span><span class="icons">📶 🔋</span></div>
+  <div class="back-btn" onclick="goTo('onboard-goal')">‹</div>
+  <div class="progress-bar"><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash"></div><div class="progress-dash"></div></div>
+  <h1 class="screen-title">Activity level?</h1>
+  <p class="screen-subtitle">How active are you on a typical week?</p>
+  <div class="select-list" id="activity-list">
+    <div class="select-row" onclick="selectActivity(this,1.2)"><span class="row-icon">🛋️</span><span class="row-label">Sedentary</span><div class="row-check"></div></div>
+    <div class="select-row selected" onclick="selectActivity(this,1.375)"><span class="row-icon">🚶</span><span class="row-label">Lightly Active</span><div class="row-check"></div></div>
+    <div class="select-row" onclick="selectActivity(this,1.55)"><span class="row-icon">🏃</span><span class="row-label">Moderately Active</span><div class="row-check"></div></div>
+    <div class="select-row" onclick="selectActivity(this,1.725)"><span class="row-icon">🏋️</span><span class="row-label">Very Active</span><div class="row-check"></div></div>
+  </div>
+  <button class="btn-primary" onclick="goTo('onboard-workout')">Continue</button>
+</div>
+
+<!-- SCREEN: Workout Setup -->
+<div class="screen" id="screen-onboard-workout">
+  <div class="status-bar"><span class="time">9:41</span><span class="icons">📶 🔋</span></div>
+  <div class="back-btn" onclick="goTo('onboard-activity')">‹</div>
+  <div class="progress-bar"><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash"></div></div>
+  <h1 class="screen-title">Workout setup</h1>
+  <p class="screen-subtitle">This powers your workout builder</p>
+  <div class="slider-container">
+    <div class="slider-label"><span>Days per week</span><span class="value" id="days-value">5</span></div>
+    <input type="range" min="2" max="7" value="5" style="width:100%;accent-color:var(--brand)" oninput="document.getElementById('days-value').textContent=this.value;app.user.daysPerWeek=parseInt(this.value)">
+  </div>
+  <div class="section-header">Session Duration</div>
+  <div class="slider-container">
+    <div class="slider-label"><span>Session duration</span><span class="value" id="duration-value">30 min</span></div>
+    <input type="range" min="15" max="90" step="15" value="30" style="width:100%;accent-color:var(--brand)" oninput="document.getElementById('duration-value').textContent=this.value+' min';app.user.duration=parseInt(this.value)">
+  </div>
+  <div class="section-header">Equipment Access</div>
+  <div class="select-grid" id="equip-grid">
+    <div class="select-card" onclick="selectEquip(this,'home')"><div class="card-icon">🏠</div><div class="card-label">Home</div></div>
+    <div class="select-card selected" onclick="selectEquip(this,'gym')"><div class="card-icon">🏋️</div><div class="card-label">Gym</div></div>
+  </div>
+  <button class="btn-primary" onclick="goTo('onboard-nutrition')">Continue</button>
+</div>
+<!-- SCREEN: Nutrition & Final -->
+<div class="screen" id="screen-onboard-nutrition">
+  <div class="status-bar"><span class="time">9:41</span><span class="icons">📶 🔋</span></div>
+  <div class="back-btn" onclick="goTo('onboard-workout')">‹</div>
+  <div class="progress-bar"><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div></div>
+  <h1 class="screen-title">Almost done!</h1>
+  <p class="screen-subtitle">Nutrition & notification preferences</p>
+  <div class="section-header">Dietary Preference</div>
+  <div class="chip-grid" id="diet-chips">
+    <div class="chip selected" onclick="selectDiet(this,'regular')">Regular</div>
+    <div class="chip" onclick="selectDiet(this,'vegetarian')">Vegetarian</div>
+    <div class="chip" onclick="selectDiet(this,'vegan')">Vegan</div>
+    <div class="chip" onclick="selectDiet(this,'keto')">Keto</div>
+    <div class="chip" onclick="selectDiet(this,'paleo')">Paleo</div>
+  </div>
+  <div class="section-header">Preferred Workout Time</div>
+  <div class="time-cards">
+    <div class="time-card selected" onclick="selectTime(this)"><div class="time-icon">🌅</div><div class="time-label">Morning</div></div>
+    <div class="time-card" onclick="selectTime(this)"><div class="time-icon">☀️</div><div class="time-label">Afternoon</div></div>
+    <div class="time-card" onclick="selectTime(this)"><div class="time-icon">🌙</div><div class="time-label">Evening</div></div>
+  </div>
+  <div class="toggle-row"><span class="toggle-label">Streak reminders</span><div class="toggle-switch on" onclick="this.classList.toggle('on')"></div></div>
+  <div class="toggle-row" style="border:none"><span class="toggle-label">Meal reminders</span><div class="toggle-switch on" onclick="this.classList.toggle('on')"></div></div>
+  <button class="btn-primary" onclick="finishOnboarding()" style="margin-top:var(--lg)">Finish Setup</button>
+</div>
+
+<!-- ========== MAIN APP SCREENS (with tab bar) ========== -->
+
+<!-- SCREEN: Dashboard -->
+<div class="screen" id="screen-dashboard">
+  <div class="status-bar"><span class="time">9:41</span><span class="icons">📶 🔋</span></div>
+  <div style="padding-top:0">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--md)">
+      <div>
+        <div style="font-size:15px;color:var(--text-secondary)" id="dash-greeting">Good Evening</div>
+        <div style="font-size:28px;font-weight:600;letter-spacing:-0.3px" id="dash-name">User</div>
+      </div>
+      <div style="width:44px;height:44px;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer" onclick="goTo('profile')">👤</div>
+    </div>
+
+    <!-- Stories (Snapchat-style) -->
+    <div style="margin-bottom:var(--lg);margin-left:-16px;margin-right:-16px;padding:0 var(--md)">
+      <div style="display:flex;gap:var(--md12);overflow-x:auto;padding-bottom:var(--sm);scrollbar-width:none" id="stories-row">
+        <!-- Your Story -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:var(--xs);min-width:68px;cursor:pointer" onclick="addStory()">
+          <div style="width:64px;height:64px;border-radius:50%;background:var(--surface);border:2px dashed var(--border);display:flex;align-items:center;justify-content:center;font-size:24px">+</div>
+          <span style="font-size:11px;color:var(--text-secondary)">Your Story</span>
+        </div>
+        <!-- Community Stories -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:var(--xs);min-width:68px;cursor:pointer" onclick="viewStory('Alex')">
+          <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--brand-button),var(--brand));padding:3px"><div style="width:100%;height:100%;border-radius:50%;background:var(--background);display:flex;align-items:center;justify-content:center;font-size:24px">🏋️</div></div>
+          <span style="font-size:11px;color:var(--text-primary)">Alex</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:var(--xs);min-width:68px;cursor:pointer" onclick="viewStory('Sarah')">
+          <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--brand-button),var(--brand));padding:3px"><div style="width:100%;height:100%;border-radius:50%;background:var(--background);display:flex;align-items:center;justify-content:center;font-size:24px">🧘</div></div>
+          <span style="font-size:11px;color:var(--text-primary)">Sarah</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:var(--xs);min-width:68px;cursor:pointer" onclick="viewStory('Mike')">
+          <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--brand-button),var(--brand));padding:3px"><div style="width:100%;height:100%;border-radius:50%;background:var(--background);display:flex;align-items:center;justify-content:center;font-size:24px">🏃</div></div>
+          <span style="font-size:11px;color:var(--text-primary)">Mike</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:var(--xs);min-width:68px;cursor:pointer" onclick="viewStory('Jess')">
+          <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--brand-button),var(--brand));padding:3px"><div style="width:100%;height:100%;border-radius:50%;background:var(--background);display:flex;align-items:center;justify-content:center;font-size:24px">💪</div></div>
+          <span style="font-size:11px;color:var(--text-primary)">Jess</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:var(--xs);min-width:68px;cursor:pointer" onclick="viewStory('Omar')">
+          <div style="width:64px;height:64px;border-radius:50%;border:2px solid var(--text-tertiary);padding:3px"><div style="width:100%;height:100%;border-radius:50%;background:var(--background);display:flex;align-items:center;justify-content:center;font-size:24px">🥊</div></div>
+          <span style="font-size:11px;color:var(--text-primary)">Omar</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Community Card -->
+    <div class="glass-card" style="margin-top:0;margin-bottom:var(--md);cursor:pointer" onclick="goTo('explore')">
+      <div style="display:flex;align-items:center;gap:var(--md12)">
+        <div style="width:44px;height:44px;border-radius:var(--radius-lg);background:var(--brand-muted);display:flex;align-items:center;justify-content:center;font-size:20px">🌍</div>
+        <div style="flex:1"><div style="font-size:17px;font-weight:600">Community</div><div style="font-size:14px;color:var(--text-secondary)">See what others are achieving</div></div>
+        <span style="color:var(--text-tertiary);font-size:20px">›</span>
+      </div>
+    </div>
+
+    <!-- Streak -->
+    <div class="glass-card" style="margin-top:0;margin-bottom:var(--md)">
+      <div style="display:flex;align-items:center;gap:var(--md12)">
+        <div style="width:44px;height:44px;border-radius:var(--radius-lg);background:var(--brand-button);display:flex;align-items:center;justify-content:center;font-size:22px">🔥</div>
+        <div><div style="font-size:20px;font-weight:600" id="streak-text">0 Day Streak</div><div style="font-size:14px;color:var(--text-secondary)">Complete a workout to start</div></div>
+      </div>
+    </div>
+
+    <!-- Weekly Calendar -->
+    <div class="section-header">This Week</div>
+    <div id="week-calendar" style="display:flex;gap:var(--sm);margin-bottom:var(--lg)"></div>
+
+    <!-- Today's Workout -->
+    <div class="section-header">Today's Workout</div>
+    <div class="glass-card" style="margin-top:var(--sm)" id="today-workout">
+      <div style="font-size:17px;font-weight:600;margin-bottom:var(--xs)">No workout scheduled</div>
+      <div style="font-size:14px;color:var(--text-secondary);margin-bottom:var(--md12)">Start a workout from the Workout tab</div>
+      <button style="background:var(--brand-button);color:var(--brand-on-brand);border:none;padding:10px 20px;border-radius:var(--radius-lg);font-size:15px;font-weight:600;cursor:pointer;font-family:var(--font)" onclick="goTo('workout')">Browse Workouts</button>
+    </div>
+
+    <!-- Nutrition Summary -->
+    <div class="section-header" style="margin-top:var(--lg)">Today's Nutrition</div>
+    <div class="glass-card" style="margin-top:var(--sm)">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-size:28px;font-weight:600;font-variant-numeric:tabular-nums" id="cal-consumed">0</div>
+          <div style="font-size:13px;color:var(--text-secondary)" id="cal-target">of 2,100 kcal</div>
+        </div>
+        <div style="width:56px;height:56px;border-radius:50%;border:4px solid var(--border);border-top-color:var(--brand);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600" id="cal-ring">0%</div>
+      </div>
+      <div style="display:flex;gap:var(--md);margin-top:var(--md12)">
+        <div style="flex:1;text-align:center"><div style="font-size:11px;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:0.5px">Protein</div><div style="font-size:17px;font-weight:600;font-variant-numeric:tabular-nums" id="macro-protein">0g</div></div>
+        <div style="flex:1;text-align:center"><div style="font-size:11px;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:0.5px">Carbs</div><div style="font-size:17px;font-weight:600;font-variant-numeric:tabular-nums" id="macro-carbs">0g</div></div>
+        <div style="flex:1;text-align:center"><div style="font-size:11px;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:0.5px">Fats</div><div style="font-size:17px;font-weight:600;font-variant-numeric:tabular-nums" id="macro-fats">0g</div></div>
+      </div>
+    </div>
+  </div>
+  <div style="height:100px"></div>
+  <div class="tab-bar" id="tab-dashboard"></div>
+</div>
+<!-- SCREEN: Workout -->
+<div class="screen" id="screen-workout">
+  <div class="status-bar"><span class="time">9:41</span><span class="icons">📶 🔋</span></div>
+  <div style="padding-top:0">
+    <h1 class="screen-title">Workouts</h1>
+    <p class="screen-subtitle" style="margin-bottom:var(--md)">Choose a workout or create your own</p>
+
+    <div class="section-header">Quick Start</div>
+    <div class="glass-card" style="margin-top:var(--sm);cursor:pointer" onclick="startWorkout('Empty Workout')">
+      <div style="display:flex;align-items:center;gap:var(--md12)">
+        <div style="width:44px;height:44px;border-radius:var(--radius-lg);background:var(--brand-muted);display:flex;align-items:center;justify-content:center;font-size:20px">⚡</div>
+        <div style="flex:1"><div style="font-size:17px;font-weight:600">Empty Workout</div><div style="font-size:14px;color:var(--text-secondary)">Start from scratch</div></div>
+        <span style="color:var(--text-tertiary);font-size:20px">›</span>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top:var(--lg)">Programs</div>
+    <div class="glass-card" style="margin-top:var(--sm);cursor:pointer" onclick="startWorkout('Push Pull Legs')">
+      <div style="display:flex;align-items:center;gap:var(--md12)">
+        <div style="width:44px;height:44px;border-radius:var(--radius-lg);background:var(--brand-muted);display:flex;align-items:center;justify-content:center;font-size:20px">🏋️</div>
+        <div style="flex:1"><div style="font-size:17px;font-weight:600">Push Pull Legs</div><div style="font-size:14px;color:var(--text-secondary)">6 days • Intermediate</div></div>
+        <span style="color:var(--text-tertiary);font-size:20px">›</span>
+      </div>
+    </div>
+    <div class="glass-card" style="cursor:pointer" onclick="startWorkout('Full Body')">
+      <div style="display:flex;align-items:center;gap:var(--md12)">
+        <div style="width:44px;height:44px;border-radius:var(--radius-lg);background:var(--brand-muted);display:flex;align-items:center;justify-content:center;font-size:20px">💪</div>
+        <div style="flex:1"><div style="font-size:17px;font-weight:600">Full Body</div><div style="font-size:14px;color:var(--text-secondary)">3 days • Beginner</div></div>
+        <span style="color:var(--text-tertiary);font-size:20px">›</span>
+      </div>
+    </div>
+    <div class="glass-card" style="cursor:pointer" onclick="startWorkout('Upper Lower')">
+      <div style="display:flex;align-items:center;gap:var(--md12)">
+        <div style="width:44px;height:44px;border-radius:var(--radius-lg);background:var(--brand-muted);display:flex;align-items:center;justify-content:center;font-size:20px">🔥</div>
+        <div style="flex:1"><div style="font-size:17px;font-weight:600">Upper / Lower Split</div><div style="font-size:14px;color:var(--text-secondary)">4 days • Intermediate</div></div>
+        <span style="color:var(--text-tertiary);font-size:20px">›</span>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top:var(--lg)">Recent Workouts</div>
+    <div id="recent-workouts-list" style="margin-top:var(--sm)">
+      <div style="text-align:center;padding:var(--xl) 0;color:var(--text-tertiary);font-size:15px">No recent workouts yet</div>
+    </div>
+  </div>
+  <div style="height:100px"></div>
+  <div class="tab-bar" id="tab-workout"></div>
+</div>
+
+<!-- SCREEN: Active Workout -->
+<div class="screen" id="screen-active-workout">
+  <div class="status-bar"><span class="time">9:41</span><span class="icons">📶 🔋</span></div>
+  <div class="back-btn" onclick="goTo('workout')">‹</div>
+  <div style="margin-top:var(--xl)">
+    <h1 class="screen-title" id="active-workout-title">Workout</h1>
+    <div style="display:flex;align-items:center;gap:var(--sm);margin-bottom:var(--lg)">
+      <span style="font-size:15px;color:var(--text-secondary)" id="workout-timer">00:00</span>
+    </div>
+  </div>
+
+  <div id="exercise-list"></div>
+
+  <button class="btn-secondary" onclick="addExercise()" style="margin-top:var(--md);margin-bottom:var(--md)">+ Add Exercise</button>
+  <button class="btn-primary" onclick="finishWorkout()">Finish Workout</button>
+</div>
+<!-- SCREEN: AI Coach -->
+<div class="screen" id="screen-ai">
+  <div class="status-bar"><span class="time">9:41</span><span class="icons">📶 🔋</span></div>
+  <div style="padding-top:0">
+    <h1 class="screen-title">AI Coach</h1>
+    <p class="screen-subtitle" style="margin-bottom:var(--md)">Your personal fitness assistant</p>
+
+    <div id="ai-chat" style="display:flex;flex-direction:column;gap:var(--md12);margin-bottom:var(--md);min-height:400px;max-height:500px;overflow-y:auto">
+      <div class="glass-card" style="margin-top:0;max-width:85%">
+        <div style="font-size:13px;font-weight:600;color:var(--brand);margin-bottom:var(--xs)">Peak AI</div>
+        <div style="font-size:15px;line-height:1.4">Hey! I'm your AI fitness coach. Ask me anything about workouts, nutrition, or recovery. How can I help you today?</div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:var(--sm);margin-bottom:var(--md)">
+      <div class="chip" onclick="askAI('Suggest a workout for today')">Suggest a workout</div>
+      <div class="chip" onclick="askAI('What should I eat post-workout?')">Post-workout meal</div>
+      <div class="chip" onclick="askAI('How to improve my bench press?')">Bench press tips</div>
+      <div class="chip" onclick="askAI('Create a meal plan for muscle gain')">Meal plan</div>
+    </div>
+
+    <div style="display:flex;gap:var(--sm);position:relative">
+      <input class="input-field" type="text" placeholder="Ask your AI coach..." id="ai-input" onkeypress="if(event.key==='Enter')sendAI()" style="flex:1;padding-right:48px">
+      <button onclick="sendAI()" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:var(--brand-button);border:none;color:var(--brand-on-brand);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">↑</button>
+    </div>
+  </div>
+  <div style="height:100px"></div>
+  <div class="tab-bar" id="tab-ai"></div>
+</div>
+
+<!-- SCREEN: Add (Log Meal / Quick Add) -->
+<div class="screen" id="screen-add">
+  <div class="status-bar"><span class="time">9:41</span><span class="icons">📶 🔋</span></div>
+  <div style="padding-top:0">
+    <h1 class="screen-title">Log</h1>
+    <p class="screen-subtitle" style="margin-bottom:var(--md)">Track your meals and activities</p>
+
+    <div class="section-header">Quick Add</div>
+    <div class="select-grid" style="margin-top:var(--sm)">
+      <div class="glass-card" style="margin-top:0;text-align:center;cursor:pointer" onclick="showMealLog()">
+        <div style="font-size:32px;margin-bottom:var(--sm)">🍽️</div>
+        <div style="font-size:15px;font-weight:600">Log Meal</div>
+      </div>
+      <div class="glass-card" style="margin-top:0;text-align:center;cursor:pointer" onclick="goTo('active-workout')">
+        <div style="font-size:32px;margin-bottom:var(--sm)">🏋️</div>
+        <div style="font-size:15px;font-weight:600">Workout</div>
+      </div>
+      <div class="glass-card" style="margin-top:0;text-align:center;cursor:pointer" onclick="logWater()">
+        <div style="font-size:32px;margin-bottom:var(--sm)">💧</div>
+        <div style="font-size:15px;font-weight:600">Water</div>
+      </div>
+      <div class="glass-card" style="margin-top:0;text-align:center;cursor:pointer" onclick="logWeight()">
+        <div style="font-size:32px;margin-bottom:var(--sm)">⚖️</div>
+        <div style="font-size:15px;font-weight:600">Weight</div>
+      </div>
+    </div>
+
+    <!-- Meal Log Section -->
+    <div id="meal-log-section" style="display:none;margin-top:var(--lg)">
+      <div class="section-header">Log a Meal</div>
+      <div class="input-group"><label>Meal Name</label><input class="input-field" type="text" placeholder="e.g. Chicken & Rice" id="meal-name"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sm)">
+        <div class="input-group"><label>Calories</label><input class="input-field" type="number" placeholder="500" id="meal-cal"></div>
+        <div class="input-group"><label>Protein (g)</label><input class="input-field" type="number" placeholder="40" id="meal-protein"></div>
+        <div class="input-group"><label>Carbs (g)</label><input class="input-field" type="number" placeholder="60" id="meal-carbs"></div>
+        <div class="input-group"><label>Fats (g)</label><input class="input-field" type="number" placeholder="15" id="meal-fats"></div>
+      </div>
+      <button class="btn-primary" onclick="saveMeal()">Save Meal</button>
+    </div>
+
+    <!-- Today's Meals -->
+    <div class="section-header" style="margin-top:var(--lg)">Today's Meals</div>
+    <div id="meals-today" style="margin-top:var(--sm)">
+      <div style="text-align:center;padding:var(--lg) 0;color:var(--text-tertiary);font-size:15px">No meals logged today</div>
+    </div>
+  </div>
+  <div style="height:100px"></div>
+  <div class="tab-bar" id="tab-add"></div>
+</div>
+<!-- SCREEN: Explore / Community -->
+<div class="screen" id="screen-explore">
+  <div class="status-bar"><span class="time">9:41</span><span class="icons">📶 🔋</span></div>
+  <div style="padding-top:0">
+    <h1 class="screen-title">Explore</h1>
+    <p class="screen-subtitle" style="margin-bottom:var(--md)">Discover the community</p>
+
+    <!-- Search -->
+    <div style="margin-bottom:var(--lg)">
+      <input class="input-field" type="text" placeholder="Search people, workouts..." id="explore-search" oninput="filterCommunity(this.value)">
+    </div>
+
+    <!-- Community Stories Row -->
+    <div class="section-header">Stories</div>
+    <div style="display:flex;gap:var(--md12);overflow-x:auto;margin-bottom:var(--lg);padding-bottom:var(--sm);scrollbar-width:none" id="explore-stories"></div>
+
+    <!-- Community Feed -->
+    <div class="section-header">Community Feed</div>
+    <div id="community-feed"></div>
+  </div>
+  <div style="height:100px"></div>
+  <div class="tab-bar" id="tab-explore"></div>
+</div>
+
+<!-- SCREEN: Story Viewer -->
+<div class="screen" id="screen-story-viewer">
+  <div class="status-bar"><span class="time">9:41</span><span class="icons">📶 🔋</span></div>
+  <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:var(--surface);display:flex;flex-direction:column">
+    <!-- Story progress bars -->
+    <div style="display:flex;gap:var(--xs);padding:52px var(--md) var(--sm)">
+      <div style="flex:1;height:3px;border-radius:2px;background:var(--brand-button)"></div>
+      <div style="flex:1;height:3px;border-radius:2px;background:var(--border)"></div>
+      <div style="flex:1;height:3px;border-radius:2px;background:var(--border)"></div>
+    </div>
+    <!-- Story header -->
+    <div style="display:flex;align-items:center;gap:var(--md12);padding:var(--sm) var(--md)">
+      <div style="width:36px;height:36px;border-radius:50%;background:var(--brand-muted);display:flex;align-items:center;justify-content:center;font-size:16px" id="story-avatar">🏋️</div>
+      <div style="flex:1"><div style="font-size:15px;font-weight:600" id="story-username">User</div><div style="font-size:12px;color:var(--text-tertiary)">2h ago</div></div>
+      <div style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer" onclick="goTo('dashboard')">✕</div>
+    </div>
+    <!-- Story content -->
+    <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:var(--lg)">
+      <div style="text-align:center" id="story-content">
+        <div style="font-size:48px;margin-bottom:var(--lg)">🏆</div>
+        <div style="font-size:22px;font-weight:600;margin-bottom:var(--sm)">New PR!</div>
+        <div style="font-size:17px;color:var(--text-secondary)">Bench Press: 100kg × 5</div>
+      </div>
+    </div>
+    <!-- Story actions -->
+    <div style="display:flex;align-items:center;gap:var(--md12);padding:var(--md);border-top:0.5px solid var(--border)">
+      <input class="input-field" type="text" placeholder="Send a message..." style="flex:1;height:40px;font-size:15px">
+      <div style="display:flex;gap:var(--sm)">
+        <span style="font-size:24px;cursor:pointer">❤️</span>
+        <span style="font-size:24px;cursor:pointer">🔥</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN: Profile -->
+<div class="screen" id="screen-profile">
+  <div class="status-bar"><span class="time">9:41</span><span class="icons">📶 🔋</span></div>
+  <div style="padding-top:0">
+    <h1 class="screen-title">Profile</h1>
+    <p class="screen-subtitle" style="margin-bottom:var(--md)">Manage your goals and settings</p>
+
+    <!-- Stats -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--md12);margin-bottom:var(--lg)">
+      <div class="glass-card" style="margin-top:0;text-align:center;padding:var(--md12)">
+        <div style="font-size:22px;font-weight:600;font-variant-numeric:tabular-nums" id="profile-workouts">0</div>
+        <div style="font-size:11px;color:var(--text-tertiary);text-transform:uppercase">Workouts</div>
+      </div>
+      <div class="glass-card" style="margin-top:0;text-align:center;padding:var(--md12)">
+        <div style="font-size:22px;font-weight:600;font-variant-numeric:tabular-nums" id="profile-streak">0</div>
+        <div style="font-size:11px;color:var(--text-tertiary);text-transform:uppercase">Streak</div>
+      </div>
+      <div class="glass-card" style="margin-top:0;text-align:center;padding:var(--md12)">
+        <div style="font-size:22px;font-weight:600;font-variant-numeric:tabular-nums" id="profile-weight">--</div>
+        <div style="font-size:11px;color:var(--text-tertiary);text-transform:uppercase">Weight</div>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div class="section-header">Goals</div>
+    <div class="glass-card" style="margin-top:var(--sm);padding:0">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:var(--md);border-bottom:0.5px solid var(--border)">
+        <span style="font-size:17px">Daily Calories</span>
+        <span style="font-size:15px;color:var(--text-secondary)" id="profile-cal-goal">2,100 kcal</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:var(--md);border-bottom:0.5px solid var(--border)">
+        <span style="font-size:17px">Goal</span>
+        <span style="font-size:15px;color:var(--text-secondary)" id="profile-goal">Lose Weight</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:var(--md)">
+        <span style="font-size:17px">Workout Days</span>
+        <span style="font-size:15px;color:var(--text-secondary)" id="profile-days">5 / week</span>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top:var(--lg)">Preferences</div>
+    <div class="glass-card" style="margin-top:var(--sm);padding:0">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:var(--md);border-bottom:0.5px solid var(--border)">
+        <span style="font-size:17px">Dark Mode</span>
+        <div class="toggle-switch" id="profile-dark-toggle" onclick="toggleTheme();this.classList.toggle('on')"></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:var(--md);border-bottom:0.5px solid var(--border)">
+        <span style="font-size:17px">Notifications</span>
+        <div class="toggle-switch on" onclick="this.classList.toggle('on')"></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:var(--md)">
+        <span style="font-size:17px">Units</span>
+        <span style="font-size:15px;color:var(--text-secondary)">Metric</span>
+      </div>
+    </div>
+
+    <button class="btn-secondary" onclick="resetApp()" style="margin-top:var(--xl);color:var(--danger);border-color:var(--danger)">Log Out & Reset</button>
+  </div>
+  <div style="height:100px"></div>
+  <div class="tab-bar" id="tab-profile"></div>
+</div>
+
+</div><!-- end phone-frame -->
+<script>
+// ===== APP STATE =====
+const app = {
+  user: {
+    name: '', gender: 'male', age: 25, height: 175, weight: 75, targetWeight: 70,
+    goal: 'lose', activityMultiplier: 1.375, daysPerWeek: 5, duration: 30,
+    equipment: 'gym', diet: 'regular', calorieTarget: 2100
+  },
+  meals: [],
+  workouts: [],
+  streak: 0,
+  waterCount: 0,
+  currentWorkout: null,
+  workoutTimer: null,
+  workoutSeconds: 0
+};
+
+// Load from localStorage
+function loadState() {
+  const saved = localStorage.getItem('peak-app');
+  if (saved) {
+    const data = JSON.parse(saved);
+    Object.assign(app, data);
+    return true;
+  }
+  return false;
+}
+function saveState() {
+  localStorage.setItem('peak-app', JSON.stringify(app));
+}
+
+// ===== NAVIGATION =====
+function goTo(screen) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('screen-' + screen);
+  if (el) { el.classList.add('active'); }
+  window.scrollTo(0, 0);
+  // Update tabs if on main screens
+  if (['dashboard','workout','ai','add','explore','profile'].includes(screen)) {
+    renderTabs(screen);
+    if (screen === 'dashboard') renderDashboard();
+    if (screen === 'profile') renderProfile();
+    if (screen === 'add') renderMeals();
+    if (screen === 'workout') renderRecentWorkouts();
+    if (screen === 'explore') renderExplore();
+  }
+}
+
+// ===== TAB BAR =====
+function renderTabs(active) {
+  const tabs = [
+    { id: 'dashboard', icon: '🏠', label: 'Home' },
+    { id: 'workout', icon: '🏋️', label: 'Workout' },
+    { id: 'add', icon: '+', label: 'Add', isAdd: true },
+    { id: 'explore', icon: '🔍', label: 'Explore' },
+    { id: 'ai', icon: '🤖', label: 'AI' }
+  ];
+  const html = tabs.map(t => {
+    const isActive = t.id === active;
+    if (t.isAdd) {
+      return `<div class="tab-item" onclick="goTo('${t.id}')"><div class="tab-add">+</div><span>Add</span></div>`;
+    }
+    return `<div class="tab-item ${isActive ? 'active' : ''}" onclick="goTo('${t.id}')"><span class="tab-icon">${t.icon}</span><span>${t.label}</span></div>`;
+  }).join('');
+  // Set all tab bars
+  ['dashboard','workout','ai','add','explore','profile'].forEach(id => {
+    const el = document.getElementById('tab-' + id);
+    if (el) el.innerHTML = html;
+  });
+}
+
+// ===== ONBOARDING =====
+function selectCard(el) { const g = el.parentElement; g.querySelectorAll('.select-card').forEach(c => c.classList.remove('selected')); el.classList.add('selected'); }
+function selectGoal(el, goal) { const l = el.parentElement; l.querySelectorAll('.select-row').forEach(r => r.classList.remove('selected')); el.classList.add('selected'); app.user.goal = goal; }
+function selectActivity(el, mult) { const l = el.parentElement; l.querySelectorAll('.select-row').forEach(r => r.classList.remove('selected')); el.classList.add('selected'); app.user.activityMultiplier = mult; }
+function selectDuration(el, min) { document.getElementById('duration-chips').querySelectorAll('.chip').forEach(c => c.classList.remove('selected')); el.classList.add('selected'); app.user.duration = min; }
+function selectEquip(el, eq) { document.getElementById('equip-grid').querySelectorAll('.select-card').forEach(c => c.classList.remove('selected')); el.classList.add('selected'); app.user.equipment = eq; }
+function selectDiet(el, d) { document.getElementById('diet-chips').querySelectorAll('.chip').forEach(c => c.classList.remove('selected')); el.classList.add('selected'); app.user.diet = d; }
+
+// Target weight calculation
+function calcTargetWeight() {
+  const w = app.user.weight || 75;
+  const h = app.user.height || 175;
+  // Suggest a healthy BMI-based target (BMI ~22)
+  const idealBMI = 22;
+  let suggested = Math.round(idealBMI * (h / 100) * (h / 100));
+  // Keep it realistic — max 10% change from current
+  const maxChange = Math.round(w * 0.1);
+  if (Math.abs(suggested - w) > maxChange) {
+    suggested = w > suggested ? w - maxChange : w + maxChange;
+  }
+  app.user.targetWeight = suggested;
+  document.getElementById('target-display').textContent = suggested + ' kg';
+  const input = document.getElementById('input-target');
+  if (input) input.value = suggested;
+}
+function enableTargetEdit() {
+  const input = document.getElementById('input-target');
+  input.style.display = 'block';
+  input.value = app.user.targetWeight || 70;
+  input.focus();
+}
+function updateTargetDisplay() {
+  const val = app.user.targetWeight || 70;
+  document.getElementById('target-display').textContent = val + ' kg';
+}
+function selectTime(el) { const c = el.parentElement; c.querySelectorAll('.time-card').forEach(t => t.classList.remove('selected')); el.classList.add('selected'); }
+
+function finishOnboarding() {
+  // Calculate TDEE
+  const { age, height, weight, gender, activityMultiplier, goal } = app.user;
+  let bmr = gender === 'male'
+    ? 10 * weight + 6.25 * height - 5 * age + 5
+    : 10 * weight + 6.25 * height - 5 * age - 161;
+  let tdee = Math.round(bmr * activityMultiplier);
+  if (goal === 'lose') tdee -= 500;
+  else if (goal === 'gain' || goal === 'build') tdee += 300;
+  app.user.calorieTarget = tdee;
+  app.user.name = document.getElementById('signup-name')?.value || 'User';
+  saveState();
+  goTo('dashboard');
+}
+</script>
+<script>
+// ===== DASHBOARD =====
+function renderDashboard() {
+  const hour = new Date().getHours();
+  let greeting = hour < 12 ? 'Good Morning' : hour < 17 ? 'Good Afternoon' : 'Good Evening';
+  document.getElementById('dash-greeting').textContent = greeting;
+  document.getElementById('dash-name').textContent = app.user.name || 'User';
+  document.getElementById('streak-text').textContent = app.streak + ' Day Streak';
+  
+  // Calories
+  const todayMeals = getTodayMeals();
+  const consumed = todayMeals.reduce((sum, m) => sum + m.calories, 0);
+  const pct = Math.min(100, Math.round((consumed / app.user.calorieTarget) * 100));
+  document.getElementById('cal-consumed').textContent = consumed.toLocaleString();
+  document.getElementById('cal-target').textContent = 'of ' + app.user.calorieTarget.toLocaleString() + ' kcal';
+  document.getElementById('cal-ring').textContent = pct + '%';
+  document.getElementById('macro-protein').textContent = todayMeals.reduce((s, m) => s + (m.protein||0), 0) + 'g';
+  document.getElementById('macro-carbs').textContent = todayMeals.reduce((s, m) => s + (m.carbs||0), 0) + 'g';
+  document.getElementById('macro-fats').textContent = todayMeals.reduce((s, m) => s + (m.fats||0), 0) + 'g';
+
+  // Week calendar
+  const today = new Date();
+  const dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  let calHtml = '';
+  for (let i = -2; i <= 4; i++) {
+    const d = new Date(today); d.setDate(today.getDate() + i);
+    const isToday = i === 0;
+    const bg = isToday ? 'background:var(--brand-button);' : 'background:var(--surface);';
+    const color = isToday ? 'color:var(--brand-on-brand);' : '';
+    const dayColor = isToday ? 'color:var(--brand-on-brand);' : 'color:var(--text-tertiary);';
+    calHtml += `<div style="flex:1;text-align:center;padding:var(--md12) 0;border-radius:var(--radius-lg);${bg}">
+      <div style="font-size:11px;${dayColor}">${dayNames[d.getDay()]}</div>
+      <div style="font-size:15px;font-weight:600;${color}">${d.getDate()}</div>
+    </div>`;
+  }
+  document.getElementById('week-calendar').innerHTML = calHtml;
+
+  // Today's workout
+  const todayWorkouts = app.workouts.filter(w => isToday(w.date));
+  if (todayWorkouts.length > 0) {
+    const last = todayWorkouts[todayWorkouts.length - 1];
+    document.getElementById('today-workout').innerHTML = `
+      <div style="font-size:17px;font-weight:600;margin-bottom:var(--xs)">${last.name}</div>
+      <div style="font-size:14px;color:var(--text-secondary);margin-bottom:var(--md12)">${last.exercises.length} exercises • ${last.duration}</div>
+      <div style="font-size:14px;color:var(--success);font-weight:500">✓ Completed today</div>`;
+  }
+}
+
+function getTodayMeals() {
+  const today = new Date().toDateString();
+  return app.meals.filter(m => new Date(m.date).toDateString() === today);
+}
+function isToday(dateStr) { return new Date(dateStr).toDateString() === new Date().toDateString(); }
+
+// ===== MEALS =====
+function showMealLog() { document.getElementById('meal-log-section').style.display = 'block'; }
+function saveMeal() {
+  const name = document.getElementById('meal-name').value || 'Meal';
+  const cal = parseInt(document.getElementById('meal-cal').value) || 0;
+  const protein = parseInt(document.getElementById('meal-protein').value) || 0;
+  const carbs = parseInt(document.getElementById('meal-carbs').value) || 0;
+  const fats = parseInt(document.getElementById('meal-fats').value) || 0;
+  app.meals.push({ name, calories: cal, protein, carbs, fats, date: new Date().toISOString() });
+  saveState();
+  document.getElementById('meal-name').value = '';
+  document.getElementById('meal-cal').value = '';
+  document.getElementById('meal-protein').value = '';
+  document.getElementById('meal-carbs').value = '';
+  document.getElementById('meal-fats').value = '';
+  document.getElementById('meal-log-section').style.display = 'none';
+  renderMeals();
+}
+function renderMeals() {
+  const todayMeals = getTodayMeals();
+  const el = document.getElementById('meals-today');
+  if (todayMeals.length === 0) {
+    el.innerHTML = '<div style="text-align:center;padding:var(--lg) 0;color:var(--text-tertiary);font-size:15px">No meals logged today</div>';
+  } else {
+    el.innerHTML = todayMeals.map(m => `
+      <div class="glass-card" style="margin-top:var(--sm)">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div><div style="font-size:15px;font-weight:600">${m.name}</div><div style="font-size:13px;color:var(--text-secondary)">P:${m.protein}g C:${m.carbs}g F:${m.fats}g</div></div>
+          <div style="font-size:17px;font-weight:600;color:var(--brand)">${m.calories}</div>
+        </div>
+      </div>`).join('');
+  }
+}
+function logWater() { app.waterCount++; saveState(); alert('💧 Water logged! Total today: ' + app.waterCount + ' glasses'); }
+function logWeight() {
+  const w = prompt('Enter current weight (kg):');
+  if (w) { app.user.weight = parseFloat(w); saveState(); alert('⚖️ Weight updated to ' + w + ' kg'); }
+}
+</script>
+<script>
+// ===== WORKOUTS =====
+const exerciseDB = [
+  { name: 'Bench Press', muscle: 'Chest' },
+  { name: 'Squat', muscle: 'Legs' },
+  { name: 'Deadlift', muscle: 'Back' },
+  { name: 'Overhead Press', muscle: 'Shoulders' },
+  { name: 'Barbell Row', muscle: 'Back' },
+  { name: 'Pull-ups', muscle: 'Back' },
+  { name: 'Dumbbell Curl', muscle: 'Biceps' },
+  { name: 'Tricep Pushdown', muscle: 'Triceps' },
+  { name: 'Leg Press', muscle: 'Legs' },
+  { name: 'Lateral Raise', muscle: 'Shoulders' },
+  { name: 'Lunges', muscle: 'Legs' },
+  { name: 'Plank', muscle: 'Core' }
+];
+
+function startWorkout(name) {
+  app.currentWorkout = { name, exercises: [], startTime: Date.now() };
+  app.workoutSeconds = 0;
+  document.getElementById('active-workout-title').textContent = name;
+  document.getElementById('exercise-list').innerHTML = '';
+  goTo('active-workout');
+  clearInterval(app.workoutTimer);
+  app.workoutTimer = setInterval(() => {
+    app.workoutSeconds++;
+    const m = Math.floor(app.workoutSeconds / 60).toString().padStart(2, '0');
+    const s = (app.workoutSeconds % 60).toString().padStart(2, '0');
+    document.getElementById('workout-timer').textContent = m + ':' + s;
+  }, 1000);
+}
+
+function addExercise() {
+  const idx = Math.floor(Math.random() * exerciseDB.length);
+  const ex = { ...exerciseDB[idx], sets: [{ weight: 0, reps: 0 }] };
+  app.currentWorkout.exercises.push(ex);
+  renderExercises();
+}
+
+function renderExercises() {
+  const list = document.getElementById('exercise-list');
+  list.innerHTML = app.currentWorkout.exercises.map((ex, i) => `
+    <div class="glass-card" style="margin-bottom:var(--md12)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--sm)">
+        <div style="font-size:17px;font-weight:600">${ex.name}</div>
+        <div style="font-size:13px;color:var(--text-tertiary)">${ex.muscle}</div>
+      </div>
+      ${ex.sets.map((set, si) => `
+        <div style="display:flex;gap:var(--sm);align-items:center;margin-bottom:var(--sm)">
+          <span style="font-size:13px;color:var(--text-tertiary);width:32px">Set ${si+1}</span>
+          <input type="number" placeholder="kg" style="flex:1;height:36px;background:var(--background);border:1px solid var(--border);border-radius:var(--radius-md);padding:0 var(--sm);font-size:15px;color:var(--text-primary);text-align:center;font-family:var(--font)" onchange="app.currentWorkout.exercises[${i}].sets[${si}].weight=parseFloat(this.value)">
+          <span style="font-size:13px;color:var(--text-tertiary)">×</span>
+          <input type="number" placeholder="reps" style="flex:1;height:36px;background:var(--background);border:1px solid var(--border);border-radius:var(--radius-md);padding:0 var(--sm);font-size:15px;color:var(--text-primary);text-align:center;font-family:var(--font)" onchange="app.currentWorkout.exercises[${i}].sets[${si}].reps=parseInt(this.value)">
+          <button onclick="app.currentWorkout.exercises[${i}].sets.push({weight:0,reps:0});renderExercises()" style="width:28px;height:28px;border-radius:50%;background:var(--brand-muted);border:none;color:var(--brand);font-size:16px;cursor:pointer">+</button>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+function finishWorkout() {
+  clearInterval(app.workoutTimer);
+  const duration = Math.floor(app.workoutSeconds / 60) + ' min';
+  const workout = {
+    name: app.currentWorkout.name,
+    exercises: app.currentWorkout.exercises,
+    duration,
+    date: new Date().toISOString()
+  };
+  app.workouts.push(workout);
+  // Update streak
+  const today = new Date().toDateString();
+  const yesterday = new Date(Date.now() - 86400000).toDateString();
+  const hadYesterday = app.workouts.some(w => new Date(w.date).toDateString() === yesterday);
+  if (hadYesterday || app.streak === 0) app.streak++;
+  app.currentWorkout = null;
+  saveState();
+  goTo('dashboard');
+}
+
+function renderRecentWorkouts() {
+  const el = document.getElementById('recent-workouts-list');
+  const recent = app.workouts.slice(-5).reverse();
+  if (recent.length === 0) {
+    el.innerHTML = '<div style="text-align:center;padding:var(--xl) 0;color:var(--text-tertiary);font-size:15px">No recent workouts yet</div>';
+  } else {
+    el.innerHTML = recent.map(w => {
+      const d = new Date(w.date);
+      const dateStr = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      return `<div class="glass-card" style="margin-bottom:var(--sm)">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div><div style="font-size:15px;font-weight:600">${w.name}</div><div style="font-size:13px;color:var(--text-secondary)">${w.exercises.length} exercises • ${w.duration}</div></div>
+          <div style="font-size:13px;color:var(--text-tertiary)">${dateStr}</div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+}
+
+// ===== AI COACH =====
+const aiResponses = {
+  'Suggest a workout for today': "Based on your goal to " + (app.user.goal === 'lose' ? 'lose weight' : 'build muscle') + ", I recommend:\n\n🏋️ **Today's Workout:**\n• Squats — 4×8\n• Bench Press — 4×8\n• Barbell Rows — 3×10\n• Overhead Press — 3×10\n• Plank — 3×45s\n\nThis targets all major muscle groups. Let me know if you want to adjust!",
+  'What should I eat post-workout?': "Great question! Post-workout nutrition is crucial. Here's what I recommend:\n\n🍗 **Within 30-60 min:**\n• 30-40g protein (chicken, whey, eggs)\n• 40-60g fast carbs (rice, banana, oats)\n• Keep fats low for faster absorption\n\n**Quick options:**\n• Protein shake + banana\n• Chicken & rice bowl\n• Greek yogurt with granola",
+  'How to improve my bench press?': "Here's a solid plan to increase your bench:\n\n💪 **Key tips:**\n1. Arch your back slightly, retract scapula\n2. Grip width = 1.5× shoulder width\n3. Lower to chest with control (2-3s)\n4. Drive feet into floor\n\n**Programming:**\n• Heavy day: 5×3 at 85-90%\n• Volume day: 4×8-10 at 70%\n• Add 2.5kg every 1-2 weeks",
+  'Create a meal plan for muscle gain': "Here's a muscle-building meal plan (~2,500 kcal):\n\n🍳 **Breakfast:** 4 eggs + oats + banana (600 kcal)\n🥗 **Lunch:** Chicken breast, rice, veggies (650 kcal)\n🥤 **Snack:** Protein shake + almonds (350 kcal)\n🍖 **Dinner:** Salmon, sweet potato, broccoli (600 kcal)\n🧀 **Evening:** Cottage cheese + berries (300 kcal)\n\n**Macros:** ~180g protein, 280g carbs, 80g fat"
+};
+
+function askAI(question) {
+  document.getElementById('ai-input').value = '';
+  addAIMessage(question, true);
+  setTimeout(() => {
+    const response = aiResponses[question] || generateAIResponse(question);
+    addAIMessage(response, false);
+  }, 800);
+}
+
+function sendAI() {
+  const input = document.getElementById('ai-input');
+  const q = input.value.trim();
+  if (!q) return;
+  input.value = '';
+  addAIMessage(q, true);
+  setTimeout(() => {
+    addAIMessage(generateAIResponse(q), false);
+  }, 1000);
+}
+
+function generateAIResponse(q) {
+  const lower = q.toLowerCase();
+  if (lower.includes('workout') || lower.includes('exercise'))
+    return "I'd recommend a compound movement focus today. Try: Squats 4×8, Bench 4×8, Rows 3×10, and finish with 15 min cardio. Want me to create a full program for you?";
+  if (lower.includes('eat') || lower.includes('food') || lower.includes('meal') || lower.includes('diet'))
+    return "Based on your " + app.user.calorieTarget + " kcal target, aim for balanced meals with lean protein, complex carbs, and healthy fats. Want a specific meal suggestion?";
+  if (lower.includes('weight') || lower.includes('fat') || lower.includes('lose'))
+    return "To reach your target of " + app.user.targetWeight + "kg, maintain your calorie deficit and stay consistent with training. A loss of 0.5-1kg/week is healthy and sustainable.";
+  return "That's a great question! Based on your profile and goals, I'd suggest focusing on consistency with your " + app.user.daysPerWeek + " days/week plan. Would you like specific advice on workouts, nutrition, or recovery?";
+}
+
+function addAIMessage(text, isUser) {
+  const chat = document.getElementById('ai-chat');
+  const div = document.createElement('div');
+  div.className = 'glass-card';
+  div.style.marginTop = '0';
+  div.style.maxWidth = '85%';
+  if (isUser) div.style.alignSelf = 'flex-end';
+  const formatted = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+  div.innerHTML = `
+    <div style="font-size:13px;font-weight:600;color:${isUser ? 'var(--text-secondary)' : 'var(--brand)'};margin-bottom:var(--xs)">${isUser ? 'You' : 'Peak AI'}</div>
+    <div style="font-size:15px;line-height:1.5">${formatted}</div>`;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+<script>
+// ===== EXPLORE / COMMUNITY =====
+const communityUsers = [
+  { name: 'Alex', avatar: '🏋️', bio: 'Powerlifter | 2 year streak', followers: 1240, posts: [
+    { type: 'workout', title: 'New PR! Deadlift 180kg', time: '2h ago', likes: 45, img: '🏆' },
+    { type: 'progress', title: 'Down 5kg in 8 weeks!', time: '1d ago', likes: 128, img: '📉' }
+  ]},
+  { name: 'Sarah', avatar: '🧘', bio: 'Yoga & HIIT | Vegan athlete', followers: 890, posts: [
+    { type: 'meal', title: 'Post-workout smoothie bowl', time: '4h ago', likes: 67, img: '🥣' },
+    { type: 'workout', title: '30 min morning HIIT done!', time: '6h ago', likes: 34, img: '⚡' }
+  ]},
+  { name: 'Mike', avatar: '🏃', bio: 'Marathon runner | Coach', followers: 3400, posts: [
+    { type: 'achievement', title: 'Sub 3:30 marathon!', time: '1d ago', likes: 256, img: '🏅' },
+    { type: 'tip', title: 'Recovery day stretching routine', time: '2d ago', likes: 89, img: '🧘' }
+  ]},
+  { name: 'Jess', avatar: '💪', bio: 'Bodybuilding prep | 12 weeks out', followers: 2100, posts: [
+    { type: 'progress', title: 'Week 4 check-in. Feeling strong!', time: '5h ago', likes: 198, img: '📸' },
+    { type: 'meal', title: 'Meal prep Sunday', time: '2d ago', likes: 76, img: '🍱' }
+  ]},
+  { name: 'Omar', avatar: '🥊', bio: 'Boxing | Calisthenics', followers: 560, posts: [
+    { type: 'workout', title: '100 push-ups challenge completed', time: '3h ago', likes: 42, img: '💪' }
+  ]},
+  { name: 'Lily', avatar: '🏊', bio: 'Swimmer | Triathlete', followers: 780, posts: [
+    { type: 'achievement', title: 'First triathlon done!', time: '1d ago', likes: 312, img: '🏊' }
+  ]}
+];
+
+function renderExplore() {
+  // Stories
+  const storiesEl = document.getElementById('explore-stories');
+  storiesEl.innerHTML = communityUsers.map(u => `
+    <div style="display:flex;flex-direction:column;align-items:center;gap:var(--xs);min-width:68px;cursor:pointer" onclick="viewStory('${u.name}')">
+      <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--brand-button),var(--brand));padding:3px"><div style="width:100%;height:100%;border-radius:50%;background:var(--background);display:flex;align-items:center;justify-content:center;font-size:24px">${u.avatar}</div></div>
+      <span style="font-size:11px;color:var(--text-primary)">${u.name}</span>
+    </div>
+  `).join('');
+
+  // Feed
+  renderCommunityFeed(communityUsers);
+}
+
+function renderCommunityFeed(users) {
+  const feedEl = document.getElementById('community-feed');
+  let posts = [];
+  users.forEach(u => {
+    u.posts.forEach(p => {
+      posts.push({ ...p, user: u.name, avatar: u.avatar, followers: u.followers });
+    });
+  });
+  // Sort by recency (simulated)
+  feedEl.innerHTML = posts.map(p => `
+    <div class="glass-card" style="margin-bottom:var(--md12)">
+      <div style="display:flex;align-items:center;gap:var(--md12);margin-bottom:var(--md12)">
+        <div style="width:40px;height:40px;border-radius:50%;background:var(--brand-muted);display:flex;align-items:center;justify-content:center;font-size:18px">${p.avatar}</div>
+        <div style="flex:1"><div style="font-size:15px;font-weight:600">${p.user}</div><div style="font-size:12px;color:var(--text-tertiary)">${p.time}</div></div>
+        <span style="font-size:13px;color:var(--text-tertiary);background:var(--surface);padding:2px 8px;border-radius:var(--radius-full)">${p.type}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:var(--md12);margin-bottom:var(--md12)">
+        <div style="width:48px;height:48px;border-radius:var(--radius-md);background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:24px">${p.img}</div>
+        <div style="font-size:16px;font-weight:500;flex:1">${p.title}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:var(--md)">
+        <span style="font-size:14px;cursor:pointer" onclick="this.textContent='❤️ '+(${p.likes}+1)">🤍 ${p.likes}</span>
+        <span style="font-size:14px;color:var(--text-tertiary);cursor:pointer">💬 Comment</span>
+        <span style="font-size:14px;color:var(--text-tertiary);cursor:pointer;margin-left:auto">📤</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterCommunity(query) {
+  const q = query.toLowerCase();
+  const filtered = communityUsers.filter(u => u.name.toLowerCase().includes(q) || u.bio.toLowerCase().includes(q));
+  renderCommunityFeed(filtered);
+}
+
+// ===== STORIES =====
+const storyContent = {
+  'Alex': { avatar: '🏋️', content: '<div style="font-size:48px;margin-bottom:var(--lg)">🏆</div><div style="font-size:22px;font-weight:600;margin-bottom:var(--sm)">New PR!</div><div style="font-size:17px;color:var(--text-secondary)">Deadlift: 180kg × 3</div>' },
+  'Sarah': { avatar: '🧘', content: '<div style="font-size:48px;margin-bottom:var(--lg)">🥣</div><div style="font-size:22px;font-weight:600;margin-bottom:var(--sm)">Morning fuel</div><div style="font-size:17px;color:var(--text-secondary)">Acai bowl + protein granola</div>' },
+  'Mike': { avatar: '🏃', content: '<div style="font-size:48px;margin-bottom:var(--lg)">🏅</div><div style="font-size:22px;font-weight:600;margin-bottom:var(--sm)">Marathon Training</div><div style="font-size:17px;color:var(--text-secondary)">20km long run — feeling great!</div>' },
+  'Jess': { avatar: '💪', content: '<div style="font-size:48px;margin-bottom:var(--lg)">📸</div><div style="font-size:22px;font-weight:600;margin-bottom:var(--sm)">Progress Check</div><div style="font-size:17px;color:var(--text-secondary)">Week 4 of prep. Consistency is key.</div>' },
+  'Omar': { avatar: '🥊', content: '<div style="font-size:48px;margin-bottom:var(--lg)">💪</div><div style="font-size:22px;font-weight:600;margin-bottom:var(--sm)">100 Push-ups</div><div style="font-size:17px;color:var(--text-secondary)">Challenge done in 6:32!</div>' },
+};
+
+function viewStory(name) {
+  const story = storyContent[name];
+  if (!story) return;
+  document.getElementById('story-avatar').textContent = story.avatar;
+  document.getElementById('story-username').textContent = name;
+  document.getElementById('story-content').innerHTML = story.content;
+  goTo('story-viewer');
+}
+
+function addStory() {
+  alert('📸 Camera would open here to capture your story!');
+}
+
+// ===== PROFILE =====
+function renderProfile() {
+  document.getElementById('profile-workouts').textContent = app.workouts.length;
+  document.getElementById('profile-streak').textContent = app.streak;
+  document.getElementById('profile-weight').textContent = app.user.weight ? app.user.weight + 'kg' : '--';
+  document.getElementById('profile-cal-goal').textContent = app.user.calorieTarget.toLocaleString() + ' kcal';
+  const goalLabels = { lose: 'Lose Weight', build: 'Build Muscle', maintain: 'Stay Fit', gain: 'Gain Weight' };
+  document.getElementById('profile-goal').textContent = goalLabels[app.user.goal] || 'Lose Weight';
+  document.getElementById('profile-days').textContent = app.user.daysPerWeek + ' / week';
+  // Dark mode toggle state
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const toggle = document.getElementById('profile-dark-toggle');
+  if (isDark) toggle.classList.add('on'); else toggle.classList.remove('on');
+}
+
+function resetApp() {
+  if (confirm('Are you sure? This will reset all your data.')) {
+    localStorage.removeItem('peak-app');
+    location.reload();
+  }
+}
+
+// ===== THEME =====
+function toggleTheme() {
+  const root = document.documentElement;
+  const toggle = document.getElementById('theme-toggle');
+  const current = root.getAttribute('data-theme');
+  if (current === 'dark') {
+    root.setAttribute('data-theme', 'light');
+    toggle.textContent = '🌙';
+  } else {
+    root.setAttribute('data-theme', 'dark');
+    toggle.textContent = '☀️';
+  }
+}
+
+// ===== INIT =====
+(function init() {
+  // Theme
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.getElementById('theme-toggle').textContent = '☀️';
+  }
+  // Load saved state — skip onboarding if user has data
+  if (loadState() && app.user.name) {
+    goTo('dashboard');
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Peak — Log</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+<div class="app-shell animate-in">
+  <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="page-content">
+    <h1 class="text-heading-lg" style="margin-bottom:var(--space-2)">Log</h1>
+    <p class="text-body text-secondary" style="margin-bottom:var(--space-6)">Track your meals and activities</p>
+
+    <p class="text-overline" style="margin-bottom:var(--space-3)">Quick Add</p>
+    <div class="selection-grid" style="margin-bottom:var(--space-6)">
+      <div class="card card-interactive" style="text-align:center" onclick="document.getElementById('meal-form').style.display='block'">
+        <div style="font-size:28px;margin-bottom:var(--space-2)">🍽️</div><span class="text-body" style="font-weight:600">Log Meal</span>
+      </div>
+      <a href="active-workout.html" class="card card-interactive" style="text-align:center;text-decoration:none;color:var(--text-primary)">
+        <div style="font-size:28px;margin-bottom:var(--space-2)">🏋️</div><span class="text-body" style="font-weight:600">Workout</span>
+      </a>
+      <div class="card card-interactive" style="text-align:center" onclick="App.state.waterCount++;App.save();alert('💧 Water: '+App.state.waterCount+' glasses')">
+        <div style="font-size:28px;margin-bottom:var(--space-2)">💧</div><span class="text-body" style="font-weight:600">Water</span>
+      </div>
+      <div class="card card-interactive" style="text-align:center" onclick="let w=prompt('Current weight (kg):');if(w){App.state.user.weight=parseFloat(w);App.save();alert('⚖️ Updated to '+w+'kg')}">
+        <div style="font-size:28px;margin-bottom:var(--space-2)">⚖️</div><span class="text-body" style="font-weight:600">Weight</span>
+      </div>
+    </div>
+
+    <!-- Meal Form (hidden by default) -->
+    <div id="meal-form" style="display:none">
+      <p class="text-overline" style="margin-bottom:var(--space-3)">Log a Meal</p>
+      <div class="input-group"><label class="input-label">Meal Name</label><input class="input-field" type="text" placeholder="e.g. Chicken & Rice" id="meal-name"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2)">
+        <div class="input-group"><label class="input-label">Calories</label><input class="input-field" type="number" placeholder="500" id="meal-cal"></div>
+        <div class="input-group"><label class="input-label">Protein (g)</label><input class="input-field" type="number" placeholder="40" id="meal-p"></div>
+        <div class="input-group"><label class="input-label">Carbs (g)</label><input class="input-field" type="number" placeholder="60" id="meal-c"></div>
+        <div class="input-group"><label class="input-label">Fats (g)</label><input class="input-field" type="number" placeholder="15" id="meal-f"></div>
+      </div>
+      <button class="btn btn-primary" onclick="saveMeal()">Save Meal</button>
+    </div>
+
+    <!-- Today's meals -->
+    <p class="text-overline" style="margin-top:var(--space-6);margin-bottom:var(--space-3)">Today's Meals</p>
+    <div id="meals-list"><p class="text-body-sm text-tertiary" style="text-align:center;padding:var(--space-6) 0">No meals logged today</p></div>
+  </div>
+  <nav class="tab-bar" id="tab-bar"></nav>
+</div>
+<script src="js/app.js"></script>
+<script>
+App.load();
+renderTabBar('add');
+renderMeals();
+
+function saveMeal() {
+  App.logMeal({
+    name: document.getElementById('meal-name').value || 'Meal',
+    calories: parseInt(document.getElementById('meal-cal').value) || 0,
+    protein: parseInt(document.getElementById('meal-p').value) || 0,
+    carbs: parseInt(document.getElementById('meal-c').value) || 0,
+    fats: parseInt(document.getElementById('meal-f').value) || 0
+  });
+  document.getElementById('meal-form').style.display = 'none';
+  ['meal-name','meal-cal','meal-p','meal-c','meal-f'].forEach(id => document.getElementById(id).value = '');
+  renderMeals();
+}
+
+function renderMeals() {
+  const meals = App.getTodayMeals();
+  const el = document.getElementById('meals-list');
+  if (!meals.length) { el.innerHTML = '<p class="text-body-sm text-tertiary" style="text-align:center;padding:var(--space-6) 0">No meals logged today</p>'; return; }
+  el.innerHTML = meals.map(m => `<div class="card" style="margin-bottom:var(--space-2)"><div style="display:flex;justify-content:space-between"><div><span class="text-body" style="font-weight:600">${m.name}</span><br><span class="text-caption text-secondary">P:${m.protein}g C:${m.carbs}g F:${m.fats}g</span></div><span class="text-body text-brand" style="font-weight:700">${m.calories}</span></div></div>`).join('');
+}
+</script>
+</body>
+</html>

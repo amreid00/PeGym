@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Peak — Explore</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+<div class="app-shell animate-in">
+  <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="page-content">
+    <h1 class="text-heading-lg" style="margin-bottom:var(--space-2)">Explore</h1>
+    <p class="text-body text-secondary" style="margin-bottom:var(--space-5)">Discover the community</p>
+
+    <input class="input-field" type="text" placeholder="Search people, workouts..." style="margin-bottom:var(--space-6)" oninput="filterFeed(this.value)">
+
+    <!-- Stories -->
+    <p class="text-overline" style="margin-bottom:var(--space-3)">Stories</p>
+    <div class="stories-row" style="margin-bottom:var(--space-6)" id="explore-stories"></div>
+
+    <!-- Feed -->
+    <p class="text-overline" style="margin-bottom:var(--space-3)">Community Feed</p>
+    <div id="feed"></div>
+  </div>
+  <nav class="tab-bar" id="tab-bar"></nav>
+</div>
+<script src="js/app.js"></script>
+<script>
+App.load();
+renderTabBar('explore');
+
+const users = [
+  { name:'Alex', avatar:'🏋️', bio:'Powerlifter • 2yr streak', posts:[{title:'New PR! Deadlift 180kg',time:'2h ago',likes:45,tag:'workout',img:'🏆'},{title:'Down 5kg in 8 weeks',time:'1d ago',likes:128,tag:'progress',img:'📉'}]},
+  { name:'Sarah', avatar:'🧘', bio:'Yoga & HIIT • Vegan athlete', posts:[{title:'Post-workout smoothie bowl',time:'4h ago',likes:67,tag:'meal',img:'🥣'},{title:'30 min morning HIIT done!',time:'6h ago',likes:34,tag:'workout',img:'⚡'}]},
+  { name:'Mike', avatar:'🏃', bio:'Marathon runner • Coach', posts:[{title:'Sub 3:30 marathon!',time:'1d ago',likes:256,tag:'achievement',img:'🏅'}]},
+  { name:'Jess', avatar:'💪', bio:'Bodybuilding prep • 12 weeks out', posts:[{title:'Week 4 check-in. Feeling strong!',time:'5h ago',likes:198,tag:'progress',img:'📸'}]},
+  { name:'Omar', avatar:'🥊', bio:'Boxing • Calisthenics', posts:[{title:'100 push-ups challenge completed',time:'3h ago',likes:42,tag:'workout',img:'💪'}]},
+  { name:'Lily', avatar:'🏊', bio:'Swimmer • Triathlete', posts:[{title:'First triathlon done!',time:'1d ago',likes:312,tag:'achievement',img:'🏊'}]}
+];
+
+// Stories
+document.getElementById('explore-stories').innerHTML = users.map(u => `
+  <div class="story-bubble" onclick="alert('${u.name}: ${u.posts[0].title}')">
+    <div class="story-ring story-ring-unseen"><div class="story-avatar">${u.avatar}</div></div>
+    <span class="story-name">${u.name}</span>
+  </div>`).join('');
+
+// Feed
+function renderFeed(list) {
+  let posts = [];
+  list.forEach(u => u.posts.forEach(p => posts.push({...p, user:u.name, avatar:u.avatar})));
+  document.getElementById('feed').innerHTML = posts.map(p => `
+    <div class="card" style="margin-bottom:var(--space-3)">
+      <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-3)">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--brand-dim);display:flex;align-items:center;justify-content:center;font-size:16px">${p.avatar}</div>
+        <div style="flex:1"><span class="text-body-sm" style="font-weight:600">${p.user}</span><br><span class="text-caption text-tertiary">${p.time}</span></div>
+        <span class="badge badge-brand">${p.tag}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-3)">
+        <div style="width:44px;height:44px;border-radius:var(--radius-md);background:var(--bg-elevated);display:flex;align-items:center;justify-content:center;font-size:22px">${p.img}</div>
+        <span class="text-body" style="font-weight:500">${p.title}</span>
+      </div>
+      <div style="display:flex;gap:var(--space-4)">
+        <span class="text-body-sm" style="cursor:pointer" onclick="this.textContent='❤️ '+(${p.likes}+1)">🤍 ${p.likes}</span>
+        <span class="text-body-sm text-tertiary" style="cursor:pointer">💬 Comment</span>
+        <span class="text-body-sm text-tertiary" style="cursor:pointer;margin-left:auto">📤</span>
+      </div>
+    </div>`).join('');
+}
+renderFeed(users);
+
+function filterFeed(q) {
+  const filtered = users.filter(u => u.name.toLowerCase().includes(q.toLowerCase()) || u.bio.toLowerCase().includes(q.toLowerCase()));
+  renderFeed(filtered);
+}
+</script>
+</body>
+</html>

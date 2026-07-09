@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Peak — Active Workout</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+<div class="app-shell animate-in">
+  <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="page-content">
+    <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-6)">
+      <a href="workout.html" class="back-btn">‹</a>
+      <div style="flex:1">
+        <h1 class="text-heading" id="workout-title">Workout</h1>
+        <p class="text-body-sm text-brand text-numeric" id="timer">00:00</p>
+      </div>
+    </div>
+
+    <div id="exercise-list"></div>
+
+    <button class="btn btn-secondary" style="margin-bottom:var(--space-4)" onclick="addExercise()">+ Add Exercise</button>
+    <button class="btn btn-primary" onclick="finish()">Finish Workout</button>
+  </div>
+</div>
+<script src="js/app.js"></script>
+<script>
+App.load();
+const exercises = ['Bench Press','Squat','Deadlift','Overhead Press','Barbell Row','Pull-ups','Dumbbell Curl','Tricep Pushdown','Leg Press','Lateral Raise','Lunges','Plank'];
+const muscles = ['Chest','Legs','Back','Shoulders','Back','Back','Biceps','Triceps','Legs','Shoulders','Legs','Core'];
+let workout = JSON.parse(sessionStorage.getItem('peak-active-workout') || '{}');
+let seconds = 0;
+
+document.getElementById('workout-title').textContent = workout.name || 'Workout';
+
+// Timer
+const timerEl = document.getElementById('timer');
+setInterval(() => {
+  seconds++;
+  const m = Math.floor(seconds/60).toString().padStart(2,'0');
+  const s = (seconds%60).toString().padStart(2,'0');
+  timerEl.textContent = m + ':' + s;
+}, 1000);
+
+function addExercise() {
+  const i = Math.floor(Math.random() * exercises.length);
+  workout.exercises = workout.exercises || [];
+  workout.exercises.push({ name: exercises[i], muscle: muscles[i], sets: [{w:0,r:0}] });
+  render();
+}
+
+function render() {
+  const el = document.getElementById('exercise-list');
+  el.innerHTML = (workout.exercises||[]).map((ex, i) => `
+    <div class="card" style="margin-bottom:var(--space-3)">
+      <div style="display:flex;justify-content:space-between;margin-bottom:var(--space-2)">
+        <span class="text-body" style="font-weight:600">${ex.name}</span>
+        <span class="text-caption text-tertiary">${ex.muscle}</span>
+      </div>
+      ${ex.sets.map((s, si) => `
+        <div style="display:flex;gap:var(--space-2);align-items:center;margin-bottom:var(--space-2)">
+          <span class="text-caption text-tertiary" style="width:36px">Set ${si+1}</span>
+          <input type="number" placeholder="kg" class="input-field" style="flex:1;height:36px;font-size:14px;text-align:center" onchange="workout.exercises[${i}].sets[${si}].w=parseFloat(this.value)">
+          <span class="text-tertiary">×</span>
+          <input type="number" placeholder="reps" class="input-field" style="flex:1;height:36px;font-size:14px;text-align:center" onchange="workout.exercises[${i}].sets[${si}].r=parseInt(this.value)">
+          <button class="btn-icon" style="width:28px;height:28px;font-size:14px;background:var(--brand-dim);border:none;color:var(--brand)" onclick="workout.exercises[${i}].sets.push({w:0,r:0});render()">+</button>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+function finish() {
+  const dur = Math.floor(seconds/60) + ' min';
+  App.logWorkout({ name: workout.name, exercises: workout.exercises||[], duration: dur });
+  sessionStorage.removeItem('peak-active-workout');
+  window.location.href = 'dashboard.html';
+}
+</script>
+</body>
+</html>

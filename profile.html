@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Peak — Profile</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+<div class="app-shell animate-in">
+  <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="page-content">
+    <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-6)">
+      <a href="dashboard.html" class="back-btn">‹</a>
+      <h1 class="text-heading">Profile</h1>
+    </div>
+
+    <!-- Stats -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--space-3);margin-bottom:var(--space-6)">
+      <div class="card" style="text-align:center;padding:var(--space-3)">
+        <div class="text-heading text-numeric" id="p-workouts">0</div>
+        <div class="text-caption text-tertiary">WORKOUTS</div>
+      </div>
+      <div class="card" style="text-align:center;padding:var(--space-3)">
+        <div class="text-heading text-numeric" id="p-streak">0</div>
+        <div class="text-caption text-tertiary">STREAK</div>
+      </div>
+      <div class="card" style="text-align:center;padding:var(--space-3)">
+        <div class="text-heading text-numeric" id="p-weight">--</div>
+        <div class="text-caption text-tertiary">WEIGHT</div>
+      </div>
+    </div>
+
+    <!-- Goals -->
+    <p class="text-overline" style="margin-bottom:var(--space-3)">Goals</p>
+    <div class="card" style="padding:0;margin-bottom:var(--space-6)">
+      <div style="display:flex;justify-content:space-between;padding:var(--space-4);border-bottom:1px solid var(--border)">
+        <span class="text-body">Daily Calories</span><span class="text-body-sm text-secondary" id="p-cal">2,100 kcal</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:var(--space-4);border-bottom:1px solid var(--border)">
+        <span class="text-body">Goal</span><span class="text-body-sm text-secondary" id="p-goal">Lose Weight</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:var(--space-4)">
+        <span class="text-body">Workout Days</span><span class="text-body-sm text-secondary" id="p-days">5 / week</span>
+      </div>
+    </div>
+
+    <!-- Preferences -->
+    <p class="text-overline" style="margin-bottom:var(--space-3)">Preferences</p>
+    <div class="card" style="padding:0;margin-bottom:var(--space-6)">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:var(--space-4);border-bottom:1px solid var(--border)">
+        <span class="text-body">Notifications</span><div class="toggle on" onclick="this.classList.toggle('on')"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:var(--space-4)">
+        <span class="text-body">Units</span><span class="text-body-sm text-secondary">Metric</span>
+      </div>
+    </div>
+
+    <button class="btn btn-secondary" style="color:var(--danger);border-color:var(--danger)" onclick="if(confirm('Reset all data?')){App.reset()}">Log Out & Reset</button>
+  </div>
+</div>
+<script src="js/app.js"></script>
+<script>
+App.load();
+document.getElementById('p-workouts').textContent = App.state.workouts.length;
+document.getElementById('p-streak').textContent = App.state.streak;
+document.getElementById('p-weight').textContent = App.state.user.weight ? App.state.user.weight + 'kg' : '--';
+document.getElementById('p-cal').textContent = App.state.user.calorieTarget.toLocaleString() + ' kcal';
+const goals = {lose:'Lose Weight',build:'Build Muscle',maintain:'Stay Fit',gain:'Gain Weight'};
+document.getElementById('p-goal').textContent = goals[App.state.user.goal] || 'Lose Weight';
+document.getElementById('p-days').textContent = App.state.user.daysPerWeek + ' / week';
+</script>
+</body>
+</html>

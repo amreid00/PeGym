@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Peak — AI Coach</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+<div class="app-shell animate-in">
+  <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="page-content" style="display:flex;flex-direction:column;min-height:calc(100vh - 128px)">
+    <h1 class="text-heading-lg" style="margin-bottom:var(--space-2)">AI Coach</h1>
+    <p class="text-body text-secondary" style="margin-bottom:var(--space-5)">Your personal fitness assistant</p>
+
+    <!-- Chat -->
+    <div id="chat" style="flex:1;display:flex;flex-direction:column;gap:var(--space-3);overflow-y:auto;margin-bottom:var(--space-4);max-height:420px">
+      <div class="card" style="max-width:85%">
+        <p class="text-caption text-brand" style="font-weight:600;margin-bottom:var(--space-1)">Peak AI</p>
+        <p class="text-body-sm">Hey! I'm your AI fitness coach. Ask me about workouts, nutrition, or recovery. How can I help?</p>
+      </div>
+    </div>
+
+    <!-- Quick prompts -->
+    <div class="chip-group" style="margin-bottom:var(--space-4)">
+      <div class="chip" onclick="ask('Suggest a workout for today')">Suggest workout</div>
+      <div class="chip" onclick="ask('Post-workout meal ideas')">Post-workout meal</div>
+      <div class="chip" onclick="ask('How to improve bench press')">Bench tips</div>
+      <div class="chip" onclick="ask('Create a meal plan')">Meal plan</div>
+    </div>
+
+    <!-- Input -->
+    <div style="display:flex;gap:var(--space-2)">
+      <input class="input-field" type="text" placeholder="Ask your AI coach..." id="ai-input" onkeypress="if(event.key==='Enter')send()" style="flex:1">
+      <button class="btn-icon" style="background:var(--brand);border:none;color:var(--text-on-brand);width:48px;height:48px" onclick="send()">↑</button>
+    </div>
+  </div>
+  <nav class="tab-bar" id="tab-bar"></nav>
+</div>
+<script src="js/app.js"></script>
+<script>
+App.load();
+renderTabBar('ai');
+
+const responses = {
+  'Suggest a workout for today': "Based on your goal, I recommend:\n\n🏋️ Today's Plan:\n• Squats — 4×8\n• Bench Press — 4×8\n• Barbell Rows — 3×10\n• Overhead Press — 3×10\n• Plank — 3×45s\n\nHit all major groups. Let me know if you want changes!",
+  'Post-workout meal ideas': "Post-workout nutrition tips:\n\n🍗 Within 30-60 min:\n• 30-40g protein (chicken, whey, eggs)\n• 40-60g fast carbs (rice, banana, oats)\n• Keep fats low\n\nQuick options:\n• Protein shake + banana\n• Chicken & rice bowl\n• Greek yogurt with granola",
+  'How to improve bench press': "Key bench press tips:\n\n💪 Form:\n1. Retract scapula, slight arch\n2. Grip 1.5× shoulder width\n3. Lower with control (2-3s)\n4. Drive feet into floor\n\nProgramming:\n• Heavy: 5×3 at 85-90%\n• Volume: 4×8-10 at 70%\n• Add 2.5kg every 1-2 weeks",
+  'Create a meal plan': "Muscle-building plan (~2,500 kcal):\n\n🍳 Breakfast: 4 eggs + oats + banana (600)\n🥗 Lunch: Chicken, rice, veggies (650)\n🥤 Snack: Protein shake + almonds (350)\n🍖 Dinner: Salmon, sweet potato, broccoli (600)\n🧀 Evening: Cottage cheese + berries (300)\n\nMacros: ~180g protein, 280g carbs, 80g fat"
+};
+
+function ask(q) {
+  document.getElementById('ai-input').value = '';
+  addMsg(q, true);
+  setTimeout(() => addMsg(responses[q] || generateReply(q), false), 800);
+}
+
+function send() {
+  const input = document.getElementById('ai-input');
+  const q = input.value.trim();
+  if (!q) return;
+  input.value = '';
+  addMsg(q, true);
+  setTimeout(() => addMsg(generateReply(q), false), 1000);
+}
+
+function generateReply(q) {
+  const l = q.toLowerCase();
+  if (l.includes('workout')||l.includes('exercise')) return "I'd recommend compound movements today: Squats 4×8, Bench 4×8, Rows 3×10, plus 15min cardio. Want a full program?";
+  if (l.includes('eat')||l.includes('food')||l.includes('meal')) return "With your "+App.state.user.calorieTarget+"kcal target, aim for balanced meals with lean protein, complex carbs, healthy fats. Want a specific suggestion?";
+  if (l.includes('weight')||l.includes('fat')) return "To reach "+App.state.user.targetWeight+"kg, stay consistent with your deficit. Aim for 0.5-1kg/week loss — healthy and sustainable!";
+  return "Great question! Based on your "+App.state.user.daysPerWeek+" days/week plan, I'd focus on consistency and progressive overload. Want specific workout or nutrition advice?";
+}
+
+function addMsg(text, isUser) {
+  const chat = document.getElementById('chat');
+  const div = document.createElement('div');
+  div.className = 'card';
+  div.style.maxWidth = '85%';
+  if (isUser) div.style.alignSelf = 'flex-end';
+  const formatted = text.replace(/\n/g, '<br>');
+  div.innerHTML = `<p class="text-caption" style="font-weight:600;margin-bottom:var(--space-1);color:${isUser?'var(--text-secondary)':'var(--brand)'}">${isUser?'You':'Peak AI'}</p><p class="text-body-sm" style="line-height:1.5">${formatted}</p>`;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Peak — Fitness App</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<button class="theme-toggle" id="themeToggle" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i></button>
+<div class="app-shell" id="app">
+
+<!-- ======== WELCOME ======== -->
+<div class="screen active" id="screen-welcome">
+  <div class="screen-center">
+    <div class="onboard-circle"><i class="fa-solid fa-dumbbell"></i></div>
+    <h1 class="fs-display mb-2">Peak</h1>
+    <p class="fs-subtitle mb-5" style="max-width:260px">Your personal fitness companion. Track workouts, nutrition & build healthy habits.</p>
+    <button class="btn btn-peak w-100 mb-3" onclick="goTo('signup')">Get Started</button>
+    <button class="btn btn-outline-peak w-100" onclick="goTo('login')">Log In</button>
+    <p class="text-muted-peak mt-4" style="font-size:12px">By continuing you agree to our Terms & Privacy Policy</p>
+  </div>
+</div>
+
+<!-- ======== SIGN UP ======== -->
+<div class="screen" id="screen-signup">
+  <div class="screen-scroll">
+    <button class="btn-back" onclick="goTo('welcome')">‹</button>
+    <h1 class="fs-title mb-1">Create Account</h1>
+    <p class="fs-subtitle mb-4">Join Peak and start your journey</p>
+    <div class="d-flex flex-column gap-3 mb-3">
+      <button class="btn btn-social" onclick="goTo('onboard-gender')"><i class="fa-brands fa-apple"></i> Continue with Apple</button>
+      <button class="btn btn-social" onclick="goTo('onboard-gender')"><i class="fa-brands fa-google"></i> Continue with Google</button>
+    </div>
+    <div class="divider-peak">or sign up with email</div>
+    <div class="mb-3"><label class="form-label-peak">Full Name</label><input class="form-control form-control-peak" placeholder="Enter your name" id="signup-name"></div>
+    <div class="mb-3"><label class="form-label-peak">Email</label><input class="form-control form-control-peak" type="email" placeholder="your@email.com"></div>
+    <div class="mb-4"><label class="form-label-peak">Password</label><input class="form-control form-control-peak" type="password" placeholder="Min 8 characters"></div>
+    <button class="btn btn-peak w-100" onclick="goTo('onboard-gender')">Sign Up</button>
+    <p class="text-center mt-3" style="font-size:14px;color:var(--peak-text-secondary)">Already have an account? <a href="#" class="text-peak text-decoration-none fw-semibold" onclick="goTo('login');return false">Log In</a></p>
+  </div>
+</div>
+
+<!-- ======== LOG IN ======== -->
+<div class="screen" id="screen-login">
+  <div class="screen-scroll">
+    <button class="btn-back" onclick="goTo('welcome')">‹</button>
+    <h1 class="fs-title mb-1">Welcome Back</h1>
+    <p class="fs-subtitle mb-4">Log in to continue your progress</p>
+    <div class="d-flex flex-column gap-3 mb-3">
+      <button class="btn btn-social" onclick="goTo('dashboard')"><i class="fa-brands fa-apple"></i> Continue with Apple</button>
+      <button class="btn btn-social" onclick="goTo('dashboard')"><i class="fa-brands fa-google"></i> Continue with Google</button>
+    </div>
+    <div class="divider-peak">or log in with email</div>
+    <div class="mb-3"><label class="form-label-peak">Email</label><input class="form-control form-control-peak" type="email" placeholder="your@email.com"></div>
+    <div class="mb-2"><label class="form-label-peak">Password</label><input class="form-control form-control-peak" type="password" placeholder="Enter password"></div>
+    <p class="text-end mb-4"><a href="#" class="text-peak text-decoration-none" style="font-size:13px;font-weight:500">Forgot password?</a></p>
+    <button class="btn btn-peak w-100" onclick="goTo('dashboard')">Log In</button>
+    <p class="text-center mt-3" style="font-size:14px;color:var(--peak-text-secondary)">Don't have an account? <a href="#" class="text-peak text-decoration-none fw-semibold" onclick="goTo('signup');return false">Sign Up</a></p>
+  </div>
+</div>
+
+<!-- ======== ONBOARDING: Gender ======== -->
+<div class="screen" id="screen-onboard-gender">
+  <div class="screen-scroll">
+    <button class="btn-back" onclick="goTo('signup')">‹</button>
+    <div class="progress-steps"><div class="progress-dash filled"></div><div class="progress-dash"></div><div class="progress-dash"></div><div class="progress-dash"></div><div class="progress-dash"></div><div class="progress-dash"></div><div class="progress-dash"></div></div>
+    <div class="text-center mb-4">
+      <div class="onboard-circle"><i class="fa-solid fa-user"></i></div>
+      <h1 class="fs-title mb-1">Tell us<br>your gender</h1>
+      <p class="fs-subtitle">To personalize your plan</p>
+    </div>
+    <div class="selection-grid mb-4">
+      <div class="card-peak text-center p-4 card-peak-selected" onclick="selectCard(this)"><div style="font-size:36px" class="mb-2"><i class="fa-solid fa-mars"></i></div><div class="fw-semibold">Male</div></div>
+      <div class="card-peak text-center p-4" onclick="selectCard(this)"><div style="font-size:36px" class="mb-2"><i class="fa-solid fa-venus"></i></div><div class="fw-semibold">Female</div></div>
+    </div>
+    <button class="btn btn-peak w-100" onclick="goTo('onboard-age')">Continue</button>
+  </div>
+</div>
+
+<!-- ======== ONBOARDING: Age ======== -->
+<div class="screen" id="screen-onboard-age">
+  <div class="screen-scroll">
+    <button class="btn-back" onclick="goTo('onboard-gender')">‹</button>
+    <div class="progress-steps"><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash"></div><div class="progress-dash"></div><div class="progress-dash"></div><div class="progress-dash"></div><div class="progress-dash"></div></div>
+    <div class="text-center mb-4">
+      <div class="onboard-circle"><i class="fa-solid fa-calendar-days"></i></div>
+      <h1 class="fs-title mb-1">Tell us<br>your age</h1>
+      <p class="fs-subtitle">For accurate calculations</p>
+    </div>
+    <div class="dial-display mb-3">
+      <div class="text-center">
+        <div class="dial-value" id="age-display">25</div>
+        <div class="dial-unit">years</div>
+      </div>
+    </div>
+    <input type="range" class="form-range mt-3 mb-4" min="16" max="65" value="25" oninput="document.getElementById('age-display').textContent=this.value">
+    <button class="btn btn-peak w-100" onclick="goTo('onboard-height')">Continue</button>
+  </div>
+</div>
+
+<!-- ======== ONBOARDING: Height ======== -->
+<div class="screen" id="screen-onboard-height">
+  <div class="screen-scroll">
+    <button class="btn-back" onclick="goTo('onboard-age')">‹</button>
+    <div class="progress-steps"><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash"></div><div class="progress-dash"></div><div class="progress-dash"></div><div class="progress-dash"></div></div>
+    <div class="text-center mb-4">
+      <div class="onboard-circle"><i class="fa-solid fa-ruler-vertical"></i></div>
+      <h1 class="fs-title mb-1">Tell us<br>your height</h1>
+      <p class="fs-subtitle">For BMI & body metrics</p>
+    </div>
+    <div class="dial-display mb-3">
+      <div class="text-center">
+        <div class="dial-value" id="height-display">175</div>
+        <div class="dial-unit">cm</div>
+      </div>
+    </div>
+    <input type="range" class="form-range mt-3 mb-4" min="140" max="220" value="175" oninput="document.getElementById('height-display').textContent=this.value">
+    <button class="btn btn-peak w-100" onclick="goTo('onboard-weight')">Continue</button>
+  </div>
+</div>
+
+<!-- ======== ONBOARDING: Weight ======== -->
+<div class="screen" id="screen-onboard-weight">
+  <div class="screen-scroll">
+    <button class="btn-back" onclick="goTo('onboard-height')">‹</button>
+    <div class="progress-steps"><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash"></div><div class="progress-dash"></div><div class="progress-dash"></div></div>
+    <div class="text-center mb-4">
+      <div class="onboard-circle"><i class="fa-solid fa-weight-scale"></i></div>
+      <h1 class="fs-title mb-1">Tell us<br>your weight</h1>
+      <p class="fs-subtitle">Current & target weight</p>
+    </div>
+    <div class="dial-display mb-3">
+      <div class="text-center">
+        <div class="dial-value" id="weight-display">75</div>
+        <div class="dial-unit">kg</div>
+      </div>
+    </div>
+    <input type="range" class="form-range mt-3 mb-3" min="40" max="150" value="75" oninput="document.getElementById('weight-display').textContent=this.value">
+    <div class="mb-3"><label class="form-label-peak">Target Weight (kg)</label><input class="form-control form-control-peak" type="number" placeholder="70" value="70"></div>
+    <button class="btn btn-peak w-100" onclick="goTo('onboard-goal')">Continue</button>
+  </div>
+</div>
+
+<!-- ======== ONBOARDING: Goal ======== -->
+<div class="screen" id="screen-onboard-goal">
+  <div class="screen-scroll">
+    <button class="btn-back" onclick="goTo('onboard-weight')">‹</button>
+    <div class="progress-steps"><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash"></div><div class="progress-dash"></div></div>
+    <h1 class="fs-title mb-1">What's your goal?</h1>
+    <p class="fs-subtitle mb-4">We'll customize your plan</p>
+    <div class="selection-list mb-4">
+      <div class="card-peak d-flex align-items-center gap-3 p-3 card-peak-selected" onclick="selectRow(this)"><div class="icon-box bg-peak-dim"><i class="fa-solid fa-fire"></i></div><span class="fw-medium flex-grow-1">Lose Weight</span><div class="selection-check"></div></div>
+      <div class="card-peak d-flex align-items-center gap-3 p-3" onclick="selectRow(this)"><div class="icon-box bg-peak-dim"><i class="fa-solid fa-dumbbell"></i></div><span class="fw-medium flex-grow-1">Build Muscle</span><div class="selection-check"></div></div>
+      <div class="card-peak d-flex align-items-center gap-3 p-3" onclick="selectRow(this)"><div class="icon-box bg-peak-dim"><i class="fa-solid fa-bolt"></i></div><span class="fw-medium flex-grow-1">Stay Fit</span><div class="selection-check"></div></div>
+      <div class="card-peak d-flex align-items-center gap-3 p-3" onclick="selectRow(this)"><div class="icon-box bg-peak-dim"><i class="fa-solid fa-arrow-trend-up"></i></div><span class="fw-medium flex-grow-1">Gain Weight</span><div class="selection-check"></div></div>
+    </div>
+    <button class="btn btn-peak w-100" onclick="goTo('onboard-activity')">Continue</button>
+  </div>
+</div>
+
+<!-- ======== ONBOARDING: Activity ======== -->
+<div class="screen" id="screen-onboard-activity">
+  <div class="screen-scroll">
+    <button class="btn-back" onclick="goTo('onboard-goal')">‹</button>
+    <div class="progress-steps"><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash"></div></div>
+    <h1 class="fs-title mb-1">Activity level?</h1>
+    <p class="fs-subtitle mb-4">Your typical weekly activity</p>
+    <div class="selection-list mb-4">
+      <div class="card-peak d-flex align-items-center gap-3 p-3" onclick="selectRow(this)"><div class="icon-box bg-peak-dim"><i class="fa-solid fa-couch"></i></div><span class="fw-medium flex-grow-1">Sedentary</span><div class="selection-check"></div></div>
+      <div class="card-peak d-flex align-items-center gap-3 p-3 card-peak-selected" onclick="selectRow(this)"><div class="icon-box bg-peak-dim"><i class="fa-solid fa-person-walking"></i></div><span class="fw-medium flex-grow-1">Lightly Active</span><div class="selection-check"></div></div>
+      <div class="card-peak d-flex align-items-center gap-3 p-3" onclick="selectRow(this)"><div class="icon-box bg-peak-dim"><i class="fa-solid fa-person-running"></i></div><span class="fw-medium flex-grow-1">Moderately Active</span><div class="selection-check"></div></div>
+      <div class="card-peak d-flex align-items-center gap-3 p-3" onclick="selectRow(this)"><div class="icon-box bg-peak-dim"><i class="fa-solid fa-dumbbell"></i></div><span class="fw-medium flex-grow-1">Very Active</span><div class="selection-check"></div></div>
+    </div>
+    <button class="btn btn-peak w-100" onclick="goTo('onboard-final')">Continue</button>
+  </div>
+</div>
+
+<!-- ======== ONBOARDING: Final (Workout + Nutrition prefs) ======== -->
+<div class="screen" id="screen-onboard-final">
+  <div class="screen-scroll">
+    <button class="btn-back" onclick="goTo('onboard-activity')">‹</button>
+    <div class="progress-steps"><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div><div class="progress-dash filled"></div></div>
+    <h1 class="fs-title mb-1">Almost there!</h1>
+    <p class="fs-subtitle mb-4">Last few preferences</p>
+
+    <div class="section-header-peak mb-2">Workout days / week</div>
+    <div class="d-flex align-items-center justify-content-between mb-1">
+      <span class="fw-semibold text-peak" style="font-size:22px" id="days-val">5</span>
+    </div>
+    <input type="range" class="form-range mb-4" min="2" max="7" value="5" oninput="document.getElementById('days-val').textContent=this.value">
+
+    <div class="section-header-peak mb-2">Session duration</div>
+    <div class="d-flex flex-wrap gap-2 mb-4">
+      <span class="chip-peak" onclick="selectChip(this)">15 min</span>
+      <span class="chip-peak selected" onclick="selectChip(this)">30 min</span>
+      <span class="chip-peak" onclick="selectChip(this)">45 min</span>
+      <span class="chip-peak" onclick="selectChip(this)">60 min</span>
+    </div>
+
+    <div class="section-header-peak mb-2">Equipment</div>
+    <div class="selection-grid mb-4">
+      <div class="card-peak text-center p-3" onclick="selectCard(this)"><div style="font-size:28px" class="mb-1"><i class="fa-solid fa-house"></i></div><div class="fw-medium" style="font-size:14px">Home</div></div>
+      <div class="card-peak text-center p-3 card-peak-selected" onclick="selectCard(this)"><div style="font-size:28px" class="mb-1"><i class="fa-solid fa-dumbbell"></i></div><div class="fw-medium" style="font-size:14px">Gym</div></div>
+    </div>
+
+    <div class="section-header-peak mb-2">Diet preference</div>
+    <div class="d-flex flex-wrap gap-2 mb-4">
+      <span class="chip-peak selected" onclick="selectChip(this)">Regular</span>
+      <span class="chip-peak" onclick="selectChip(this)">Vegetarian</span>
+      <span class="chip-peak" onclick="selectChip(this)">Vegan</span>
+      <span class="chip-peak" onclick="selectChip(this)">Keto</span>
+    </div>
+
+    <div class="d-flex align-items-center justify-content-between py-3" style="border-top:1px solid var(--peak-border)">
+      <span style="font-size:15px">Daily reminders</span>
+      <button class="toggle-peak active" onclick="this.classList.toggle('active')"></button>
+    </div>
+
+    <button class="btn btn-peak w-100 mt-4" onclick="goTo('dashboard')">Start My Journey 🎉</button>
+  </div>
+</div>
+
+<!-- ====================================== -->
+<!-- MAIN APP                               -->
+<!-- ====================================== -->
+
+<!-- ======== DASHBOARD (Feed) ======== -->
+<div class="screen" id="screen-dashboard">
+  <div class="screen-scroll has-tabs">
+    <!-- Greeting header -->
+    <div class="d-flex align-items-center justify-content-between mb-4">
+      <div>
+        <div class="text-secondary-peak" style="font-size:14px">Good Morning! 👋</div>
+        <div class="fw-bold" style="font-size:24px;letter-spacing:-0.3px">Alex Smith</div>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <button class="nav-action" onclick="goTo('notifications')"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button class="nav-action" onclick="goTo('profile')" style="width:44px;height:44px;border-radius:50%;background:var(--peak-brand-dim);border:2px solid var(--peak-border)"><div class="avatar-sm" style="width:100%;height:100%;font-size:14px">A</div></button>
+      </div>
+    </div>
+
+    <!-- My Plan For Today card -->
+    <div class="plan-card mb-4" onclick="goTo('reports')" style="cursor:pointer">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <div class="plan-card-title">My Plan<br>For Today</div>
+          <div class="plan-card-sub">1/7 Complete</div>
+        </div>
+        <div class="plan-ring">
+          <svg viewBox="0 0 100 100" width="64" height="64">
+            <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="8"/>
+            <circle cx="50" cy="50" r="42" fill="none" stroke="white" stroke-width="8" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="198" transform="rotate(-90 50 50)"/>
+          </svg>
+          <span class="plan-ring-text">25<small>%</small></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stories -->
+    <div class="stories-row mb-4">
+      <div class="story-item"><div class="story-ring-add"><i class="fa-solid fa-plus"></i></div><span class="story-name">You</span></div>
+      <div class="story-item" onclick="viewStory(0)"><div class="story-ring"><div class="story-avatar"><i class="fa-solid fa-dumbbell"></i></div></div><span class="story-name">Alex</span></div>
+      <div class="story-item" onclick="viewStory(1)"><div class="story-ring"><div class="story-avatar"><i class="fa-solid fa-spa"></i></div></div><span class="story-name">Sarah</span></div>
+      <div class="story-item" onclick="viewStory(2)"><div class="story-ring"><div class="story-avatar"><i class="fa-solid fa-person-running"></i></div></div><span class="story-name">Mike</span></div>
+      <div class="story-item" onclick="viewStory(3)"><div class="story-ring"><div class="story-avatar"><i class="fa-solid fa-hand-fist"></i></div></div><span class="story-name">Jess</span></div>
+      <div class="story-item" onclick="viewStory(4)"><div class="story-ring viewed"><div class="story-avatar"><i class="fa-solid fa-mitten"></i></div></div><span class="story-name">Omar</span></div>
+    </div>
+
+    <!-- Streak -->
+    <div class="streak-card d-flex align-items-center gap-3 mb-4">
+      <div class="streak-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+      <div class="flex-grow-1">
+        <div class="fw-bold" style="font-size:16px">7 Day Streak!</div>
+        <div class="text-secondary-peak" style="font-size:13px">Keep it up — you're on fire</div>
+      </div>
+      <div class="fw-bold text-peak" style="font-size:28px">7</div>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="filter-tabs">
+      <div class="filter-tab active" onclick="filterFeed('all',this)">All</div>
+      <div class="filter-tab" onclick="filterFeed('following',this)">Following</div>
+      <div class="filter-tab" onclick="filterFeed('workouts',this)">Workouts</div>
+      <div class="filter-tab" onclick="filterFeed('meals',this)">Meals</div>
+      <div class="filter-tab" onclick="filterFeed('progress',this)">Progress</div>
+    </div>
+
+    <!-- My Challenges -->
+    <div class="section-header-peak mb-2">My Challenges</div>
+    <div class="d-flex gap-2 mb-4" style="overflow-x:auto;scrollbar-width:none">
+      <div class="card-peak p-3" style="min-width:180px;flex-shrink:0">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <div class="icon-box bg-peak-dim" style="width:32px;height:32px"><i class="fa-solid fa-fire" style="font-size:14px"></i></div>
+          <span class="fw-semibold" style="font-size:13px">30-Day Abs</span>
+        </div>
+        <div class="d-flex justify-content-between align-items-end">
+          <div><div class="text-muted-peak" style="font-size:11px">Day 12 of 30</div><div style="height:4px;width:80px;background:var(--peak-border);border-radius:2px;margin-top:4px"><div style="width:40%;height:100%;background:var(--peak-brand);border-radius:2px"></div></div></div>
+          <span class="text-peak fw-bold" style="font-size:13px">40%</span>
+        </div>
+      </div>
+      <div class="card-peak p-3" style="min-width:180px;flex-shrink:0">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <div class="icon-box bg-peak-dim" style="width:32px;height:32px"><i class="fa-solid fa-person-running" style="font-size:14px"></i></div>
+          <span class="fw-semibold" style="font-size:13px">5K in 30 Days</span>
+        </div>
+        <div class="d-flex justify-content-between align-items-end">
+          <div><div class="text-muted-peak" style="font-size:11px">Day 8 of 30</div><div style="height:4px;width:80px;background:var(--peak-border);border-radius:2px;margin-top:4px"><div style="width:27%;height:100%;background:var(--peak-brand);border-radius:2px"></div></div></div>
+          <span class="text-peak fw-bold" style="font-size:13px">27%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feed section header -->
+    <div class="section-header-peak mb-2">Feed</div>
+    <!-- Feed -->
+    <div class="feed-post">
+      <div class="feed-post-header">
+        <div class="feed-avatar"><i class="fa-solid fa-dumbbell"></i></div>
+        <div class="flex-grow-1"><div class="fw-semibold" style="font-size:14px">Alex Turner</div><div class="text-muted-peak" style="font-size:12px">2h ago</div></div>
+        <span class="feed-badge">Workout</span>
+      </div>
+      <div class="feed-post-body">
+        <div class="feed-post-image">
+          <div style="font-size:44px"><i class="fa-solid fa-trophy"></i></div>
+          <div class="fw-bold mt-2" style="font-size:16px;color:var(--peak-text)">New PR! Deadlift 180kg</div>
+          <div class="text-secondary-peak" style="font-size:13px">5 reps • Push Pull Legs</div>
+        </div>
+      </div>
+      <div class="feed-post-actions">
+        <button class="feed-action" onclick="likePost(this)"><i class="fa-regular fa-heart"></i> <span>45</span></button>
+        <button class="feed-action"><i class="fa-regular fa-comment"></i> <span>12</span></button>
+        <button class="feed-action ms-auto"><i class="fa-solid fa-share-from-square"></i></button>
+      </div>
+    </div>
+
+    <div class="feed-post">
+      <div class="feed-post-header">
+        <div class="feed-avatar"><i class="fa-solid fa-spa"></i></div>
+        <div class="flex-grow-1"><div class="fw-semibold" style="font-size:14px">Sarah Kim</div><div class="text-muted-peak" style="font-size:12px">4h ago</div></div>
+        <span class="feed-badge">Meal</span>
+      </div>
+      <div class="feed-post-body">
+        <div class="feed-post-image" style="background:linear-gradient(135deg,#FFF8E8,#FFF0D4)">
+          <div style="font-size:44px"><i class="fa-solid fa-bowl-food"></i></div>
+          <div class="fw-bold mt-2" style="font-size:16px;color:var(--peak-text)">Post-workout bowl</div>
+          <div class="text-secondary-peak" style="font-size:13px">520 kcal • 38g protein</div>
+        </div>
+      </div>
+      <div class="feed-post-actions">
+        <button class="feed-action" onclick="likePost(this)"><i class="fa-regular fa-heart"></i> <span>67</span></button>
+        <button class="feed-action"><i class="fa-regular fa-comment"></i> <span>8</span></button>
+        <button class="feed-action ms-auto"><i class="fa-solid fa-share-from-square"></i></button>
+      </div>
+    </div>
+
+    <div class="feed-post">
+      <div class="feed-post-header">
+        <div class="feed-avatar"><i class="fa-solid fa-person-running"></i></div>
+        <div class="flex-grow-1"><div class="fw-semibold" style="font-size:14px">Mike Johnson</div><div class="text-muted-peak" style="font-size:12px">6h ago</div></div>
+        <span class="feed-badge">Achievement</span>
+      </div>
+      <div class="feed-post-body">
+        <div class="feed-post-image" style="background:linear-gradient(135deg,#E8F5FF,#D4EEFF)">
+          <div style="font-size:44px"><i class="fa-solid fa-medal"></i></div>
+          <div class="fw-bold mt-2" style="font-size:16px;color:var(--peak-text)">Sub 3:30 Marathon!</div>
+          <div class="text-secondary-peak" style="font-size:13px">12 weeks of training paid off</div>
+        </div>
+      </div>
+      <div class="feed-post-actions">
+        <button class="feed-action" onclick="likePost(this)"><i class="fa-regular fa-heart"></i> <span>256</span></button>
+        <button class="feed-action"><i class="fa-regular fa-comment"></i> <span>34</span></button>
+        <button class="feed-action ms-auto"><i class="fa-solid fa-share-from-square"></i></button>
+      </div>
+    </div>
+
+    <div class="feed-post">
+      <div class="feed-post-header">
+        <div class="feed-avatar"><i class="fa-solid fa-hand-fist"></i></div>
+        <div class="flex-grow-1"><div class="fw-semibold" style="font-size:14px">Jess Rodriguez</div><div class="text-muted-peak" style="font-size:12px">8h ago</div></div>
+        <span class="feed-badge">Progress</span>
+      </div>
+      <div class="feed-post-body">
+        <div class="feed-post-image" style="background:linear-gradient(135deg,#F5E8FF,#EED4FF)">
+          <div style="font-size:44px"><i class="fa-solid fa-camera"></i></div>
+          <div class="fw-bold mt-2" style="font-size:16px;color:var(--peak-text)">Week 8 Check-in</div>
+          <div class="text-secondary-peak" style="font-size:13px">Down 4kg • Stronger than ever</div>
+        </div>
+      </div>
+      <div class="feed-post-actions">
+        <button class="feed-action" onclick="likePost(this)"><i class="fa-regular fa-heart"></i> <span>198</span></button>
+        <button class="feed-action"><i class="fa-regular fa-comment"></i> <span>22</span></button>
+        <button class="feed-action ms-auto"><i class="fa-solid fa-share-from-square"></i></button>
+      </div>
+    </div>
+  </div>
+  <nav class="tab-bar"></nav>
+</div>
+
+<!-- ======== WORKOUTS ======== -->
+<div class="screen" id="screen-workouts">
+  <div class="screen-scroll has-tabs">
+    <div class="app-header">
+      <h1 class="app-header-title">Workouts</h1>
+      <button class="nav-action" onclick="goTo('profile')"><div class="avatar-sm">A</div></button>
+    </div>
+
+    <!-- Start workout CTA -->
+    <button class="btn btn-peak w-100 mb-4 d-flex align-items-center justify-content-center gap-2" style="height:52px">
+      <i class="fa-solid fa-play"></i> Start Workout
+    </button>
+
+    <!-- Week progress -->
+    <div class="card-peak p-3 mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="fw-semibold" style="font-size:15px">This Week</span>
+        <span class="text-peak fw-bold">3 / 5</span>
+      </div>
+      <div class="week-calendar">
+        <div class="week-day week-day-completed"><div class="week-day-name">M</div><div class="week-day-num">✓</div></div>
+        <div class="week-day week-day-completed"><div class="week-day-name">T</div><div class="week-day-num">✓</div></div>
+        <div class="week-day week-day-active"><div class="week-day-name">W</div><div class="week-day-num">9</div></div>
+        <div class="week-day"><div class="week-day-name">T</div><div class="week-day-num">10</div></div>
+        <div class="week-day"><div class="week-day-name">F</div><div class="week-day-num">11</div></div>
+        <div class="week-day week-day-completed"><div class="week-day-name">S</div><div class="week-day-num">✓</div></div>
+        <div class="week-day"><div class="week-day-name">S</div><div class="week-day-num">13</div></div>
+      </div>
+    </div>
+
+    <!-- Quick actions -->
+    <div class="section-header-peak mb-2">Quick Start</div>
+    <div class="card-peak d-flex align-items-center gap-3 p-3 mb-2"><div class="icon-box bg-peak-dim"><i class="fa-solid fa-bolt"></i></div><div class="flex-grow-1"><div class="fw-semibold">Empty Workout</div><div class="text-muted-peak" style="font-size:13px">Start from scratch</div></div><span class="text-muted-peak">›</span></div>
+    <div class="card-peak d-flex align-items-center gap-3 p-3 mb-4"><div class="icon-box bg-peak-dim"><i class="fa-solid fa-robot"></i></div><div class="flex-grow-1"><div class="fw-semibold">AI Generate</div><div class="text-muted-peak" style="font-size:13px">Let AI build your session</div></div><span class="text-muted-peak">›</span></div>
+
+    <!-- Programs -->
+    <div class="section-header-peak mb-2">Programs</div>
+    <div class="card-peak d-flex align-items-center gap-3 p-3 mb-2"><div class="icon-box bg-peak-dim"><i class="fa-solid fa-dumbbell"></i></div><div class="flex-grow-1"><div class="fw-semibold">Push Pull Legs</div><div class="text-muted-peak" style="font-size:13px">6 days • Intermediate</div></div><span class="text-muted-peak">›</span></div>
+    <div class="card-peak d-flex align-items-center gap-3 p-3 mb-2"><div class="icon-box bg-peak-dim"><i class="fa-solid fa-hand-fist"></i></div><div class="flex-grow-1"><div class="fw-semibold">Full Body</div><div class="text-muted-peak" style="font-size:13px">3 days • Beginner</div></div><span class="text-muted-peak">›</span></div>
+    <div class="card-peak d-flex align-items-center gap-3 p-3 mb-2"><div class="icon-box bg-peak-dim"><i class="fa-solid fa-fire"></i></div><div class="flex-grow-1"><div class="fw-semibold">Upper / Lower</div><div class="text-muted-peak" style="font-size:13px">4 days • Intermediate</div></div><span class="text-muted-peak">›</span></div>
+    <div class="card-peak d-flex align-items-center gap-3 p-3 mb-4"><div class="icon-box bg-peak-dim"><i class="fa-solid fa-person-running"></i></div><div class="flex-grow-1"><div class="fw-semibold">HIIT Cardio</div><div class="text-muted-peak" style="font-size:13px">5 days • Advanced</div></div><span class="text-muted-peak">›</span></div>
+
+    <!-- Recent -->
+    <div class="section-header-peak mb-2">Recent</div>
+    <div class="card-peak p-3 mb-2"><div class="d-flex justify-content-between"><span class="fw-semibold">Push Day</span><span class="text-muted-peak" style="font-size:13px">Today</span></div><div class="text-secondary-peak" style="font-size:13px">5 exercises • 42 min</div></div>
+    <div class="card-peak p-3 mb-2"><div class="d-flex justify-content-between"><span class="fw-semibold">Pull Day</span><span class="text-muted-peak" style="font-size:13px">Yesterday</span></div><div class="text-secondary-peak" style="font-size:13px">6 exercises • 51 min</div></div>
+  </div>
+  <nav class="tab-bar"></nav>
+</div>
+
+<!-- ======== NUTRITION ======== -->
+<div class="screen" id="screen-nutrition">
+  <div class="screen-scroll has-tabs">
+    <div class="app-header">
+      <h1 class="app-header-title">Nutrition</h1>
+      <button class="nav-action" onclick="goTo('profile')"><div class="avatar-sm">A</div></button>
+    </div>
+
+    <!-- Calorie ring -->
+    <div class="card-peak p-4 mb-4 text-center">
+      <div class="cal-ring mx-auto mb-3">
+        <div class="cal-ring-inner">
+          <div class="fw-bold" style="font-size:26px;color:var(--peak-text)">1,420</div>
+          <div class="text-muted-peak" style="font-size:12px">of 2,100 kcal</div>
+        </div>
+      </div>
+      <div class="d-flex gap-4 justify-content-center">
+        <div class="text-center"><div class="text-muted-peak" style="font-size:11px;text-transform:uppercase">Protein</div><div class="fw-bold">85g</div><div class="macro-bar"><div class="macro-bar-fill" style="width:57%;background:var(--peak-brand)"></div></div></div>
+        <div class="text-center"><div class="text-muted-peak" style="font-size:11px;text-transform:uppercase">Carbs</div><div class="fw-bold">160g</div><div class="macro-bar"><div class="macro-bar-fill" style="width:64%;background:var(--peak-warning)"></div></div></div>
+        <div class="text-center"><div class="text-muted-peak" style="font-size:11px;text-transform:uppercase">Fats</div><div class="fw-bold">52g</div><div class="macro-bar"><div class="macro-bar-fill" style="width:74%;background:var(--peak-orange)"></div></div></div>
+      </div>
+    </div>
+
+    <!-- Quick log buttons -->
+    <div class="d-flex gap-2 mb-4">
+      <button class="btn btn-peak flex-fill" style="height:44px;font-size:14px">+ Log Meal</button>
+      <button class="btn btn-outline-peak flex-fill" style="height:44px;font-size:14px"><i class="fa-solid fa-camera"></i> Scan Food</button>
+    </div>
+
+    <!-- Meals -->
+    <div class="section-header-peak mb-2">Today's Meals</div>
+    <div class="card-peak p-3 mb-2">
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-3"><span style="font-size:18px"><i class="fa-solid fa-egg"></i></span><div><div class="fw-semibold" style="font-size:14px">Breakfast</div><div class="text-muted-peak" style="font-size:12px">Eggs, toast, avocado</div></div></div>
+        <span class="fw-bold text-peak">520</span>
+      </div>
+    </div>
+    <div class="card-peak p-3 mb-2">
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-3"><span style="font-size:18px"><i class="fa-solid fa-bowl-food"></i></span><div><div class="fw-semibold" style="font-size:14px">Lunch</div><div class="text-muted-peak" style="font-size:12px">Chicken & rice bowl</div></div></div>
+        <span class="fw-bold text-peak">650</span>
+      </div>
+    </div>
+    <div class="card-peak p-3 mb-2">
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-3"><span style="font-size:18px"><i class="fa-solid fa-blender"></i></span><div><div class="fw-semibold" style="font-size:14px">Snack</div><div class="text-muted-peak" style="font-size:12px">Protein shake</div></div></div>
+        <span class="fw-bold text-peak">250</span>
+      </div>
+    </div>
+
+    <!-- Water -->
+    <div class="section-header-peak mb-2 mt-4">Water Intake</div>
+    <div class="card-peak p-3 d-flex align-items-center justify-content-between mb-4">
+      <div class="d-flex align-items-center gap-2"><span style="font-size:18px"><i class="fa-solid fa-droplet"></i></span><span class="fw-semibold">6 / 8 glasses</span></div>
+      <button class="btn btn-outline-peak" style="height:34px;font-size:12px;padding:0 14px">+ Add</button>
+    </div>
+
+    <!-- AI tip -->
+    <div class="streak-card">
+      <div class="d-flex gap-3 align-items-start">
+        <span style="font-size:22px"><i class="fa-solid fa-robot"></i></span>
+        <div><div class="fw-semibold" style="font-size:13px;color:var(--peak-brand)">AI Suggestion</div><div class="text-secondary-peak" style="font-size:13px;line-height:1.4">You need ~680 more kcal. Try grilled salmon with quinoa for dinner (580 kcal, 42g protein).</div></div>
+      </div>
+    </div>
+  </div>
+  <nav class="tab-bar"></nav>
+</div>
+
+<!-- ======== EXPLORE ======== -->
+<div class="screen" id="screen-explore">
+  <div class="screen-scroll has-tabs">
+    <div class="app-header">
+      <h1 class="app-header-title">Explore</h1>
+      <button class="nav-action" onclick="goTo('profile')"><div class="avatar-sm">A</div></button>
+    </div>
+
+    <div class="mb-3"><input class="form-control form-control-peak" placeholder="Search people, workouts, meals..."></div>
+
+    <!-- Categories -->
+    <div class="filter-tabs mb-4">
+      <div class="filter-tab active">All</div>
+      <div class="filter-tab">Workouts</div>
+      <div class="filter-tab">Nutrition</div>
+      <div class="filter-tab">People</div>
+      <div class="filter-tab">Challenges</div>
+    </div>
+
+    <!-- Quick access grid -->
+    <div class="section-header-peak mb-2">Features</div>
+    <div class="row g-2 mb-4">
+      <div class="col-4"><div class="card-peak text-center p-3" style="cursor:pointer" onclick="goTo('ai')"><div style="font-size:26px" class="mb-1"><i class="fa-solid fa-robot"></i></div><div style="font-size:12px" class="fw-medium">AI Coach</div></div></div>
+      <div class="col-4"><div class="card-peak text-center p-3" style="cursor:pointer" onclick="goTo('reports')"><div style="font-size:26px" class="mb-1"><i class="fa-solid fa-chart-line"></i></div><div style="font-size:12px" class="fw-medium">Reports</div></div></div>
+      <div class="col-4"><div class="card-peak text-center p-3"><div style="font-size:26px" class="mb-1"><i class="fa-solid fa-trophy"></i></div><div style="font-size:12px" class="fw-medium">Challenges</div></div></div>
+      <div class="col-4"><div class="card-peak text-center p-3"><div style="font-size:26px" class="mb-1"><i class="fa-solid fa-weight-scale"></i></div><div style="font-size:12px" class="fw-medium">Weigh In</div></div></div>
+      <div class="col-4"><div class="card-peak text-center p-3"><div style="font-size:26px" class="mb-1"><i class="fa-solid fa-moon"></i></div><div style="font-size:12px" class="fw-medium">Sleep</div></div></div>
+      <div class="col-4"><div class="card-peak text-center p-3"><div style="font-size:26px" class="mb-1"><i class="fa-solid fa-bullseye"></i></div><div style="font-size:12px" class="fw-medium">Goals</div></div></div>
+    </div>
+
+    <!-- Popular workouts -->
+    <div class="section-header-peak mb-2">Popular Workouts</div>
+    <div class="card-peak p-3 mb-2">
+      <div class="d-flex align-items-center gap-3">
+        <div class="icon-box bg-peak-dim"><i class="fa-solid fa-dumbbell"></i></div>
+        <div class="flex-grow-1">
+          <div class="fw-semibold" style="font-size:14px">Push Pull Legs by Alex</div>
+          <div class="text-muted-peak" style="font-size:12px">6 days • Intermediate • 12.4k saves</div>
+          <div class="d-flex gap-1 mt-1"><i class="fa-solid fa-star" style="font-size:10px;color:var(--peak-warning)"></i><i class="fa-solid fa-star" style="font-size:10px;color:var(--peak-warning)"></i><i class="fa-solid fa-star" style="font-size:10px;color:var(--peak-warning)"></i><i class="fa-solid fa-star" style="font-size:10px;color:var(--peak-warning)"></i><i class="fa-solid fa-star-half-stroke" style="font-size:10px;color:var(--peak-warning)"></i><span class="text-muted-peak" style="font-size:11px;margin-left:4px">4.5</span></div>
+        </div>
+        <span class="text-muted-peak">›</span>
+      </div>
+    </div>
+    <div class="card-peak p-3 mb-4">
+      <div class="d-flex align-items-center gap-3">
+        <div class="icon-box bg-peak-dim"><i class="fa-solid fa-heart-pulse"></i></div>
+        <div class="flex-grow-1">
+          <div class="fw-semibold" style="font-size:14px">30min HIIT by Sarah</div>
+          <div class="text-muted-peak" style="font-size:12px">5 days • Advanced • 8.2k saves</div>
+          <div class="d-flex gap-1 mt-1"><i class="fa-solid fa-star" style="font-size:10px;color:var(--peak-warning)"></i><i class="fa-solid fa-star" style="font-size:10px;color:var(--peak-warning)"></i><i class="fa-solid fa-star" style="font-size:10px;color:var(--peak-warning)"></i><i class="fa-solid fa-star" style="font-size:10px;color:var(--peak-warning)"></i><i class="fa-regular fa-star" style="font-size:10px;color:var(--peak-warning)"></i><span class="text-muted-peak" style="font-size:11px;margin-left:4px">4.2</span></div>
+        </div>
+        <span class="text-muted-peak">›</span>
+      </div>
+    </div>
+
+    <!-- Trending Challenges -->
+    <div class="section-header-peak mb-2">Trending Challenges</div>
+    <div class="card-peak d-flex align-items-center gap-3 p-3 mb-2">
+      <div class="icon-box" style="background:rgba(255,159,10,0.1)"><i class="fa-solid fa-fire"></i></div>
+      <div class="flex-grow-1"><div class="fw-semibold" style="font-size:14px">30-Day Abs</div><div class="text-muted-peak" style="font-size:12px">2.4k joined • 15 min/day • Beginner</div></div>
+      <button class="btn btn-peak" style="height:32px;font-size:12px;padding:0 14px">Join</button>
+    </div>
+    <div class="card-peak d-flex align-items-center gap-3 p-3 mb-2">
+      <div class="icon-box" style="background:rgba(44,191,201,0.1)"><i class="fa-solid fa-hand-fist"></i></div>
+      <div class="flex-grow-1"><div class="fw-semibold" style="font-size:14px">Push-Up Ladder</div><div class="text-muted-peak" style="font-size:12px">1.8k joined • Progressive • All levels</div></div>
+      <button class="btn btn-peak" style="height:32px;font-size:12px;padding:0 14px">Join</button>
+    </div>
+    <div class="card-peak d-flex align-items-center gap-3 p-3 mb-4">
+      <div class="icon-box" style="background:rgba(76,217,100,0.1)"><i class="fa-solid fa-person-running"></i></div>
+      <div class="flex-grow-1"><div class="fw-semibold" style="font-size:14px">5K in 30 Days</div><div class="text-muted-peak" style="font-size:12px">3.1k joined • Running • All levels</div></div>
+      <button class="btn btn-peak" style="height:32px;font-size:12px;padding:0 14px">Join</button>
+    </div>
+
+    <!-- Suggested People -->
+    <div class="section-header-peak mb-2">Suggested Athletes</div>
+    <div class="card-peak d-flex align-items-center gap-3 p-3 mb-2">
+      <div style="width:44px;height:44px;border-radius:50%;background:var(--peak-brand-dim);display:flex;align-items:center;justify-content:center;font-size:18px"><i class="fa-solid fa-person-swimming"></i></div>
+      <div class="flex-grow-1"><div class="fw-semibold" style="font-size:14px">Lily Chen</div><div class="text-muted-peak" style="font-size:12px">Swimmer • 780 followers • 124 workouts</div></div>
+      <button class="btn btn-outline-peak" style="height:32px;font-size:12px;padding:0 14px">Follow</button>
+    </div>
+    <div class="card-peak d-flex align-items-center gap-3 p-3 mb-2">
+      <div style="width:44px;height:44px;border-radius:50%;background:var(--peak-brand-dim);display:flex;align-items:center;justify-content:center;font-size:18px"><i class="fa-solid fa-mitten"></i></div>
+      <div class="flex-grow-1"><div class="fw-semibold" style="font-size:14px">Omar Hassan</div><div class="text-muted-peak" style="font-size:12px">Boxing • 560 followers • 89 workouts</div></div>
+      <button class="btn btn-outline-peak" style="height:32px;font-size:12px;padding:0 14px">Follow</button>
+    </div>
+    <div class="card-peak d-flex align-items-center gap-3 p-3 mb-2">
+      <div style="width:44px;height:44px;border-radius:50%;background:var(--peak-brand-dim);display:flex;align-items:center;justify-content:center;font-size:18px"><i class="fa-solid fa-mountain"></i></div>
+      <div class="flex-grow-1"><div class="fw-semibold" style="font-size:14px">Nina Patel</div><div class="text-muted-peak" style="font-size:12px">Climbing • 1.2k followers • 201 workouts</div></div>
+      <button class="btn btn-outline-peak" style="height:32px;font-size:12px;padding:0 14px">Follow</button>
+    </div>
+  </div>
+  <nav class="tab-bar"></nav>
+</div>
+
+<!-- ======== PROFILE ======== -->
+<div class="screen" id="screen-profile">
+  <div class="screen-scroll has-tabs">
+    <div class="app-header">
+      <button class="btn-back" onclick="goTo('dashboard')" style="margin:0">‹</button>
+      <h1 class="app-header-title" style="flex:1;text-align:center">Profile</h1>
+      <button class="nav-action"><i class="fa-solid fa-gear"></i></button>
+    </div>
+    <div class="text-center mb-4">
+      <div class="profile-avatar mx-auto mb-3">A</div>
+      <h2 class="fw-bold mb-1" style="font-size:20px">Alex Smith</h2>
+      <p class="text-secondary-peak" style="font-size:14px">Fitness enthusiast • Gym 5x/week</p>
+      <div class="d-flex justify-content-center gap-5 mt-3">
+        <div class="text-center"><div class="fw-bold" style="font-size:20px">42</div><div class="text-muted-peak" style="font-size:11px">Workouts</div></div>
+        <div class="text-center"><div class="fw-bold text-peak" style="font-size:20px">7</div><div class="text-muted-peak" style="font-size:11px">Streak</div></div>
+        <div class="text-center"><div class="fw-bold" style="font-size:20px">128</div><div class="text-muted-peak" style="font-size:11px">Followers</div></div>
+      </div>
+    </div>
+
+    <div class="section-header-peak mb-2">Stats</div>
+    <div class="row g-2 mb-4">
+      <div class="col-6"><div class="card-peak p-3 text-center"><div class="text-muted-peak" style="font-size:11px">Weight</div><div class="fw-bold" style="font-size:20px">73 kg</div></div></div>
+      <div class="col-6"><div class="card-peak p-3 text-center"><div class="text-muted-peak" style="font-size:11px">Target</div><div class="fw-bold" style="font-size:20px">70 kg</div></div></div>
+      <div class="col-6"><div class="card-peak p-3 text-center"><div class="text-muted-peak" style="font-size:11px">Calories</div><div class="fw-bold" style="font-size:20px">2,100</div></div></div>
+      <div class="col-6"><div class="card-peak p-3 text-center"><div class="text-muted-peak" style="font-size:11px">Goal</div><div class="fw-bold text-peak" style="font-size:14px">Lose Weight</div></div></div>
+    </div>
+
+    <div class="section-header-peak mb-2">Settings</div>
+    <div class="card-peak p-0 mb-4">
+      <div class="d-flex align-items-center justify-content-between p-3" style="border-bottom:1px solid var(--peak-border)"><span><i class="fa-solid fa-moon me-2 text-muted-peak"></i>Dark Mode</span><button class="toggle-peak" id="profileDarkToggle" onclick="toggleTheme();this.classList.toggle('active')"></button></div>
+      <div class="d-flex align-items-center justify-content-between p-3" style="border-bottom:1px solid var(--peak-border)"><span><i class="fa-solid fa-bell me-2 text-muted-peak"></i>Notifications</span><button class="toggle-peak active" onclick="this.classList.toggle('active')"></button></div>
+      <div class="d-flex align-items-center justify-content-between p-3" style="border-bottom:1px solid var(--peak-border)"><span><i class="fa-solid fa-ruler me-2 text-muted-peak"></i>Units</span><span class="text-secondary-peak">Metric</span></div>
+      <div class="d-flex align-items-center justify-content-between p-3"><span><i class="fa-solid fa-language me-2 text-muted-peak"></i>Language</span><span class="text-secondary-peak">English</span></div>
+    </div>
+    <button class="btn btn-outline-peak w-100" style="color:var(--peak-danger);border-color:var(--peak-danger)" onclick="goTo('welcome')">Log Out</button>
+  </div>
+  <nav class="tab-bar"></nav>
+</div>
+
+<!-- ======== AI COACH ======== -->
+<div class="screen" id="screen-ai">
+  <div class="screen-scroll has-tabs">
+    <div class="app-header">
+      <button class="btn-back" onclick="goTo('explore')" style="margin:0">‹</button>
+      <h1 class="app-header-title" style="flex:1;text-align:center">AI Coach</h1>
+      <div style="width:38px"></div>
+    </div>
+    <div class="ai-chat" id="ai-chat">
+      <div class="ai-msg ai-msg-bot"><div class="ai-msg-label">Peak AI</div><div>Hey! I'm your AI fitness coach. Ask me about workouts, nutrition, or recovery 💪</div></div>
+    </div>
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      <span class="chip-peak" onclick="askAI('Suggest a workout')">Suggest workout</span>
+      <span class="chip-peak" onclick="askAI('Post-workout meal')">Post-workout meal</span>
+      <span class="chip-peak" onclick="askAI('Bench press tips')">Bench tips</span>
+    </div>
+    <div class="ai-input-row">
+      <input class="form-control form-control-peak" type="text" placeholder="Ask anything..." id="ai-input" style="padding-right:50px" onkeypress="if(event.key==='Enter')sendAI()">
+      <button class="ai-send-btn" onclick="sendAI()">↑</button>
+    </div>
+  </div>
+  <nav class="tab-bar"></nav>
+</div>
+
+<!-- ======== REPORTS ======== -->
+<div class="screen" id="screen-reports">
+  <div class="screen-scroll has-tabs">
+    <div class="app-header">
+      <button class="btn-back" onclick="goTo('explore')" style="margin:0"><i class="fa-solid fa-chevron-left"></i></button>
+      <h1 class="app-header-title" style="flex:1;text-align:center">Reports</h1>
+      <div style="width:38px"></div>
+    </div>
+
+    <!-- Period filter -->
+    <div class="filter-tabs mb-4">
+      <div class="filter-tab active">Week</div>
+      <div class="filter-tab">Month</div>
+      <div class="filter-tab">3 Months</div>
+      <div class="filter-tab">Year</div>
+    </div>
+
+    <!-- Summary cards -->
+    <div class="row g-2 mb-4">
+      <div class="col-6">
+        <div class="card-peak p-3 text-center">
+          <div class="text-muted-peak" style="font-size:11px;text-transform:uppercase">Workouts</div>
+          <div class="fw-bold text-peak" style="font-size:28px">12</div>
+          <div class="text-secondary-peak" style="font-size:12px"><i class="fa-solid fa-arrow-up" style="color:var(--peak-success);font-size:10px"></i> +3 vs last week</div>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="card-peak p-3 text-center">
+          <div class="text-muted-peak" style="font-size:11px;text-transform:uppercase">Avg Duration</div>
+          <div class="fw-bold" style="font-size:28px">45<span style="font-size:14px">min</span></div>
+          <div class="text-secondary-peak" style="font-size:12px"><i class="fa-solid fa-arrow-up" style="color:var(--peak-success);font-size:10px"></i> +5 min</div>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="card-peak p-3 text-center">
+          <div class="text-muted-peak" style="font-size:11px;text-transform:uppercase">Calories Burned</div>
+          <div class="fw-bold" style="font-size:28px">4,850</div>
+          <div class="text-secondary-peak" style="font-size:12px"><i class="fa-solid fa-fire" style="color:var(--peak-orange);font-size:10px"></i> kcal total</div>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="card-peak p-3 text-center">
+          <div class="text-muted-peak" style="font-size:11px;text-transform:uppercase">Streak</div>
+          <div class="fw-bold text-peak" style="font-size:28px">7</div>
+          <div class="text-secondary-peak" style="font-size:12px"><i class="fa-solid fa-fire-flame-curved" style="color:var(--peak-warning);font-size:10px"></i> days</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Weight chart -->
+    <div class="section-header-peak mb-2">Weight Progress</div>
+    <div class="card-peak p-3 mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div><div class="fw-bold" style="font-size:20px">73 kg</div><div class="text-secondary-peak" style="font-size:12px">Current</div></div>
+        <div class="text-end"><div class="fw-bold text-peak" style="font-size:20px">70 kg</div><div class="text-secondary-peak" style="font-size:12px">Target</div></div>
+      </div>
+      <!-- Simple chart visualization -->
+      <div class="d-flex align-items-end gap-1" style="height:80px">
+        <div style="flex:1;background:var(--peak-brand-dim);border-radius:4px 4px 0 0;height:90%"></div>
+        <div style="flex:1;background:var(--peak-brand-dim);border-radius:4px 4px 0 0;height:85%"></div>
+        <div style="flex:1;background:var(--peak-brand-dim);border-radius:4px 4px 0 0;height:80%"></div>
+        <div style="flex:1;background:var(--peak-brand-dim);border-radius:4px 4px 0 0;height:78%"></div>
+        <div style="flex:1;background:var(--peak-brand-dim);border-radius:4px 4px 0 0;height:74%"></div>
+        <div style="flex:1;background:var(--peak-brand-dim);border-radius:4px 4px 0 0;height:70%"></div>
+        <div style="flex:1;background:var(--peak-brand);border-radius:4px 4px 0 0;height:68%"></div>
+      </div>
+      <div class="d-flex justify-content-between mt-2" style="font-size:10px;color:var(--peak-text-muted)">
+        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+      </div>
+    </div>
+
+    <!-- Nutrition avg -->
+    <div class="section-header-peak mb-2">Avg. Daily Nutrition</div>
+    <div class="card-peak p-3 mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="fw-semibold">Calories</span>
+        <span class="text-peak fw-bold">1,920 / 2,100 kcal</span>
+      </div>
+      <div style="height:6px;background:var(--peak-border);border-radius:3px;margin-bottom:12px"><div style="width:91%;height:100%;background:var(--peak-brand);border-radius:3px"></div></div>
+      <div class="d-flex gap-3">
+        <div class="flex-fill"><div class="d-flex justify-content-between" style="font-size:12px"><span class="text-muted-peak">Protein</span><span class="fw-semibold">92g</span></div><div style="height:4px;background:var(--peak-border);border-radius:2px;margin-top:4px"><div style="width:61%;height:100%;background:var(--peak-brand);border-radius:2px"></div></div></div>
+        <div class="flex-fill"><div class="d-flex justify-content-between" style="font-size:12px"><span class="text-muted-peak">Carbs</span><span class="fw-semibold">210g</span></div><div style="height:4px;background:var(--peak-border);border-radius:2px;margin-top:4px"><div style="width:75%;height:100%;background:var(--peak-warning);border-radius:2px"></div></div></div>
+        <div class="flex-fill"><div class="d-flex justify-content-between" style="font-size:12px"><span class="text-muted-peak">Fats</span><span class="fw-semibold">58g</span></div><div style="height:4px;background:var(--peak-border);border-radius:2px;margin-top:4px"><div style="width:82%;height:100%;background:var(--peak-orange);border-radius:2px"></div></div></div>
+      </div>
+    </div>
+
+    <!-- Muscle groups -->
+    <div class="section-header-peak mb-2">Muscle Groups Trained</div>
+    <div class="card-peak p-3 mb-2">
+      <div class="d-flex align-items-center gap-3 mb-2"><span class="fw-semibold flex-grow-1" style="font-size:14px">Chest</span><span class="text-muted-peak" style="font-size:13px">4 sessions</span></div>
+      <div style="height:4px;background:var(--peak-border);border-radius:2px"><div style="width:80%;height:100%;background:var(--peak-brand);border-radius:2px"></div></div>
+    </div>
+    <div class="card-peak p-3 mb-2">
+      <div class="d-flex align-items-center gap-3 mb-2"><span class="fw-semibold flex-grow-1" style="font-size:14px">Back</span><span class="text-muted-peak" style="font-size:13px">3 sessions</span></div>
+      <div style="height:4px;background:var(--peak-border);border-radius:2px"><div style="width:60%;height:100%;background:var(--peak-brand);border-radius:2px"></div></div>
+    </div>
+    <div class="card-peak p-3 mb-2">
+      <div class="d-flex align-items-center gap-3 mb-2"><span class="fw-semibold flex-grow-1" style="font-size:14px">Legs</span><span class="text-muted-peak" style="font-size:13px">3 sessions</span></div>
+      <div style="height:4px;background:var(--peak-border);border-radius:2px"><div style="width:60%;height:100%;background:var(--peak-brand);border-radius:2px"></div></div>
+    </div>
+    <div class="card-peak p-3 mb-2">
+      <div class="d-flex align-items-center gap-3 mb-2"><span class="fw-semibold flex-grow-1" style="font-size:14px">Shoulders</span><span class="text-muted-peak" style="font-size:13px">2 sessions</span></div>
+      <div style="height:4px;background:var(--peak-border);border-radius:2px"><div style="width:40%;height:100%;background:var(--peak-brand);border-radius:2px"></div></div>
+    </div>
+  </div>
+  <nav class="tab-bar"></nav>
+</div>
+
+<!-- ======== NOTIFICATIONS ======== -->
+<div class="screen" id="screen-notifications">
+  <div class="screen-scroll">
+    <div class="app-header">
+      <button class="btn-back" onclick="goTo('dashboard')" style="margin:0">‹</button>
+      <h1 class="app-header-title" style="flex:1;text-align:center">Notifications</h1>
+      <div style="width:38px"></div>
+    </div>
+    <div class="card-peak p-3 mb-2"><div class="d-flex gap-3"><span class="text-peak"><i class="fa-solid fa-fire"></i></span><div><div class="fw-semibold" style="font-size:14px">Streak reminder</div><div class="text-secondary-peak" style="font-size:13px">Don't break your 7-day streak!</div><div class="text-muted-peak" style="font-size:12px">2h ago</div></div></div></div>
+    <div class="card-peak p-3 mb-2"><div class="d-flex gap-3"><span style="color:#FF5252"><i class="fa-solid fa-heart"></i></span><div><div class="fw-semibold" style="font-size:14px">Alex liked your post</div><div class="text-secondary-peak" style="font-size:13px">"Great progress!"</div><div class="text-muted-peak" style="font-size:12px">5h ago</div></div></div></div>
+    <div class="card-peak p-3 mb-2"><div class="d-flex gap-3"><span style="color:var(--peak-warning)"><i class="fa-solid fa-trophy"></i></span><div><div class="fw-semibold" style="font-size:14px">Challenge complete!</div><div class="text-secondary-peak" style="font-size:13px">7-Day Plank Challenge done</div><div class="text-muted-peak" style="font-size:12px">1d ago</div></div></div></div>
+    <div class="card-peak p-3 mb-2"><div class="d-flex gap-3"><span class="text-peak"><i class="fa-solid fa-user-plus"></i></span><div><div class="fw-semibold" style="font-size:14px">Sarah followed you</div><div class="text-secondary-peak" style="font-size:13px">Follow back to connect</div><div class="text-muted-peak" style="font-size:12px">2d ago</div></div></div></div>
+  </div>
+</div>
+
+<!-- ======== STORY VIEWER ======== -->
+<div class="screen" id="screen-story">
+  <div class="story-viewer">
+    <div class="story-progress"><div class="story-progress-bar filled"></div><div class="story-progress-bar"></div><div class="story-progress-bar"></div></div>
+    <div class="story-header">
+      <div class="story-ring" style="width:36px;height:36px"><div class="story-avatar" style="font-size:14px" id="sv-avatar"><i class="fa-solid fa-dumbbell"></i></div></div>
+      <div class="flex-grow-1"><div class="fw-semibold" style="font-size:14px" id="sv-name">Alex</div><div style="font-size:11px;opacity:0.6">2h ago</div></div>
+      <button style="font-size:18px;background:none;border:none;color:white" onclick="goTo('dashboard')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="story-content" id="sv-content">
+      <div style="font-size:56px" class="mb-3"><i class="fa-solid fa-trophy" style="color:var(--peak-brand)"></i></div>
+      <div class="fw-bold mb-2" style="font-size:22px">New PR!</div>
+      <div style="opacity:0.7;font-size:16px">Deadlift: 180kg × 3</div>
+    </div>
+    <div class="story-footer">
+      <input class="form-control form-control-peak" type="text" placeholder="Reply..." style="flex:1;height:40px;font-size:14px;background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);color:white">
+      <span style="font-size:20px;cursor:pointer"><i class="fa-solid fa-heart" style="color:#FF5252"></i></span>
+      <span style="font-size:20px;cursor:pointer"><i class="fa-solid fa-fire" style="color:var(--peak-warning)"></i></span>
+    </div>
+  </div>
+</div>
+
+</div><!-- end .app-shell -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script>
+// Navigation
+const mainTabs = ['dashboard','workouts','nutrition','explore'];
+function goTo(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('screen-' + id);
+  if (el) el.classList.add('active');
+  window.scrollTo(0, 0);
+  if (mainTabs.includes(id) || id==='profile' || id==='ai' || id==='reports') renderTabs(id);
+}
+
+// Theme toggle
+function toggleTheme() {
+  const html = document.documentElement;
+  const btn = document.getElementById('themeToggle');
+  if (html.getAttribute('data-theme') === 'dark') {
+    html.removeAttribute('data-theme');
+    btn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+  } else {
+    html.setAttribute('data-theme', 'dark');
+    btn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+  }
+}
+
+// Feed filter
+function filterFeed(type, el) {
+  el.parentElement.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  const posts = document.querySelectorAll('.feed-post');
+  posts.forEach(p => {
+    if (type === 'all' || type === 'following') { p.style.display = ''; return; }
+    const badge = p.querySelector('.feed-badge');
+    if (badge && badge.textContent.toLowerCase().includes(type.replace('s',''))) { p.style.display = ''; }
+    else { p.style.display = 'none'; }
+  });
+}
+
+function renderTabs(active) {
+  const tabs = [
+    { id:'dashboard', icon:'fa-solid fa-house', label:'Home' },
+    { id:'workouts', icon:'fa-solid fa-dumbbell', label:'Workouts' },
+    { id:'nutrition', icon:'fa-solid fa-apple-whole', label:'Nutrition' },
+    { id:'explore', icon:'fa-solid fa-compass', label:'Explore' }
+  ];
+  const html = tabs.map(t =>
+    `<button class="nav-link ${t.id===active?'active':''}" onclick="goTo('${t.id}')"><span class="tab-icon"><i class="${t.icon}"></i></span>${t.label}</button>`
+  ).join('');
+  document.querySelectorAll('.tab-bar').forEach(tb => tb.innerHTML = html);
+}
+
+// Selections
+function selectCard(el) { el.parentElement.querySelectorAll('.card-peak').forEach(c=>c.classList.remove('card-peak-selected')); el.classList.add('card-peak-selected'); }
+function selectRow(el) { el.parentElement.querySelectorAll('.card-peak').forEach(c=>c.classList.remove('card-peak-selected')); el.classList.add('card-peak-selected'); }
+function selectChip(el) { el.parentElement.querySelectorAll('.chip-peak').forEach(c=>c.classList.remove('selected')); el.classList.add('selected'); }
+
+// Feed
+function likePost(btn) {
+  const span = btn.querySelector('span');
+  const n = parseInt(span.textContent);
+  if (btn.dataset.liked) { btn.innerHTML='<i class="fa-regular fa-heart"></i> <span>'+(n-1)+'</span>'; btn.dataset.liked=''; }
+  else { btn.innerHTML='<i class="fa-solid fa-heart" style="color:var(--peak-danger)"></i> <span>'+(n+1)+'</span>'; btn.dataset.liked='1'; }
+}
+
+// Stories
+const stories = [
+  {name:'Alex',avatar:'<i class="fa-solid fa-dumbbell"></i>',emoji:'<i class="fa-solid fa-trophy" style="color:var(--peak-brand)"></i>',title:'New PR!',sub:'Deadlift: 180kg × 3'},
+  {name:'Sarah',avatar:'<i class="fa-solid fa-spa"></i>',emoji:'<i class="fa-solid fa-bowl-food" style="color:var(--peak-brand)"></i>',title:'Morning fuel',sub:'Acai bowl + protein'},
+  {name:'Mike',avatar:'<i class="fa-solid fa-person-running"></i>',emoji:'<i class="fa-solid fa-medal" style="color:var(--peak-brand)"></i>',title:'Marathon Day',sub:'Sub 3:30 — PB!'},
+  {name:'Jess',avatar:'<i class="fa-solid fa-hand-fist"></i>',emoji:'<i class="fa-solid fa-camera" style="color:var(--peak-brand)"></i>',title:'Week 8',sub:'Consistency wins'},
+  {name:'Omar',avatar:'<i class="fa-solid fa-mitten"></i>',emoji:'<i class="fa-solid fa-hand-fist" style="color:var(--peak-brand)"></i>',title:'100 Push-ups',sub:'Done in 6:32'}
+];
+function viewStory(i) {
+  const s = stories[i];
+  document.getElementById('sv-avatar').innerHTML = s.avatar;
+  document.getElementById('sv-name').textContent = s.name;
+  document.getElementById('sv-content').innerHTML = `<div style="font-size:56px" class="mb-3">${s.emoji}</div><div class="fw-bold mb-2" style="font-size:22px">${s.title}</div><div style="opacity:0.7;font-size:16px">${s.sub}</div>`;
+  goTo('story');
+}
+
+// AI
+function askAI(q) { addMsg(q,true); setTimeout(()=>addMsg(getReply(q),false),600); }
+function sendAI() { const i=document.getElementById('ai-input'); const q=i.value.trim(); if(!q)return; i.value=''; addMsg(q,true); setTimeout(()=>addMsg(getReply(q),false),800); }
+function addMsg(t,isUser) {
+  const c=document.getElementById('ai-chat'), d=document.createElement('div');
+  d.className='ai-msg '+(isUser?'ai-msg-user':'ai-msg-bot');
+  d.innerHTML=(isUser?'':'<div class="ai-msg-label">Peak AI</div>')+'<div>'+t+'</div>';
+  c.appendChild(d); c.scrollTop=c.scrollHeight;
+}
+function getReply(q) {
+  const l=q.toLowerCase();
+  if(l.includes('workout')||l.includes('exercise')) return "Here's today's plan:<br><i class='fa-solid fa-dumbbell'></i> Squats 4×8<br><i class='fa-solid fa-dumbbell'></i> Bench 4×8<br><i class='fa-solid fa-dumbbell'></i> Rows 3×10<br><i class='fa-solid fa-dumbbell'></i> OHP 3×10<br><i class='fa-solid fa-clock'></i> Rest 90s between sets";
+  if(l.includes('meal')||l.includes('eat')||l.includes('food')) return "Post-workout suggestion:<br><i class='fa-solid fa-drumstick-bite'></i> Chicken breast 200g (42g protein)<br><i class='fa-solid fa-bowl-rice'></i> Brown rice 150g<br><i class='fa-solid fa-leaf'></i> Steamed broccoli<br>Total: ~550 kcal";
+  if(l.includes('bench')) return "Bench press tips:<br>1. Retract scapula<br>2. Arch slightly<br>3. Leg drive is key<br>4. Heavy: 5×3 at 85%<br>5. Volume: 4×10 at 70%";
+  return "Based on your goals, I'd focus on consistency. Want workout, nutrition, or recovery advice?";
+}
+
+// Init
+renderTabs('dashboard');
+</script>
+</body>
+</html>

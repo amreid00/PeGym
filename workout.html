@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Peak — Workouts</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+<div class="app-shell animate-in">
+  <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="page-content">
+    <h1 class="text-heading-lg" style="margin-bottom:var(--space-2)">Workouts</h1>
+    <p class="text-body text-secondary" style="margin-bottom:var(--space-6)">Choose a workout or create your own</p>
+
+    <p class="text-overline" style="margin-bottom:var(--space-3)">Quick Start</p>
+    <div class="card card-interactive" style="margin-bottom:var(--space-5)" onclick="startWorkout('Empty Workout')">
+      <div style="display:flex;align-items:center;gap:var(--space-3)">
+        <div style="width:44px;height:44px;border-radius:var(--radius-lg);background:var(--brand-dim);display:flex;align-items:center;justify-content:center;font-size:20px">⚡</div>
+        <div style="flex:1"><span class="text-body" style="font-weight:600">Empty Workout</span><br><span class="text-body-sm text-secondary">Start from scratch</span></div>
+        <span class="text-tertiary" style="font-size:18px">›</span>
+      </div>
+    </div>
+
+    <p class="text-overline" style="margin-bottom:var(--space-3)">Programs</p>
+    <div class="card card-interactive" style="margin-bottom:var(--space-3)" onclick="startWorkout('Push Pull Legs')">
+      <div style="display:flex;align-items:center;gap:var(--space-3)">
+        <div style="width:44px;height:44px;border-radius:var(--radius-lg);background:var(--brand-dim);display:flex;align-items:center;justify-content:center;font-size:20px">🏋️</div>
+        <div style="flex:1"><span class="text-body" style="font-weight:600">Push Pull Legs</span><br><span class="text-body-sm text-secondary">6 days • Intermediate</span></div>
+        <span class="text-tertiary" style="font-size:18px">›</span>
+      </div>
+    </div>
+    <div class="card card-interactive" style="margin-bottom:var(--space-3)" onclick="startWorkout('Full Body')">
+      <div style="display:flex;align-items:center;gap:var(--space-3)">
+        <div style="width:44px;height:44px;border-radius:var(--radius-lg);background:var(--brand-dim);display:flex;align-items:center;justify-content:center;font-size:20px">💪</div>
+        <div style="flex:1"><span class="text-body" style="font-weight:600">Full Body</span><br><span class="text-body-sm text-secondary">3 days • Beginner</span></div>
+        <span class="text-tertiary" style="font-size:18px">›</span>
+      </div>
+    </div>
+    <div class="card card-interactive" style="margin-bottom:var(--space-6)" onclick="startWorkout('Upper Lower')">
+      <div style="display:flex;align-items:center;gap:var(--space-3)">
+        <div style="width:44px;height:44px;border-radius:var(--radius-lg);background:var(--brand-dim);display:flex;align-items:center;justify-content:center;font-size:20px">🔥</div>
+        <div style="flex:1"><span class="text-body" style="font-weight:600">Upper / Lower Split</span><br><span class="text-body-sm text-secondary">4 days • Intermediate</span></div>
+        <span class="text-tertiary" style="font-size:18px">›</span>
+      </div>
+    </div>
+
+    <p class="text-overline" style="margin-bottom:var(--space-3)">Recent Workouts</p>
+    <div id="recent-list">
+      <p class="text-body-sm text-tertiary" style="text-align:center;padding:var(--space-8) 0">No recent workouts yet</p>
+    </div>
+  </div>
+  <nav class="tab-bar" id="tab-bar"></nav>
+</div>
+<script src="js/app.js"></script>
+<script>
+App.load();
+renderTabBar('workout');
+
+// Recent workouts
+const recent = App.getRecentWorkouts();
+if (recent.length > 0) {
+  document.getElementById('recent-list').innerHTML = recent.map(w => {
+    const d = new Date(w.date).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+    return `<div class="card" style="margin-bottom:var(--space-3)"><div style="display:flex;justify-content:space-between;align-items:center"><div><span class="text-body" style="font-weight:600">${w.name}</span><br><span class="text-body-sm text-secondary">${w.exercises.length} exercises • ${w.duration}</span></div><span class="text-caption text-tertiary">${d}</span></div></div>`;
+  }).join('');
+}
+
+function startWorkout(name) {
+  sessionStorage.setItem('peak-active-workout', JSON.stringify({ name, exercises: [], start: Date.now() }));
+  window.location.href = 'active-workout.html';
+}
+</script>
+</body>
+</html>

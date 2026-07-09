@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Peak — Home</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+<div class="app-shell animate-in">
+  <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="page-content">
+    <!-- Header -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-5)">
+      <div>
+        <p class="text-body-sm text-secondary" id="greeting">Good Evening</p>
+        <h1 class="text-heading-lg" id="user-name">User</h1>
+      </div>
+      <a href="profile.html" style="width:44px;height:44px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px">👤</a>
+    </div>
+
+    <!-- Stories -->
+    <div class="stories-row" style="margin-bottom:var(--space-6)">
+      <div class="story-bubble" onclick="alert('📸 Camera opens to add your story')">
+        <div class="story-ring story-ring-add"><span style="font-size:22px;color:var(--text-tertiary)">+</span></div>
+        <span class="story-name">Your Story</span>
+      </div>
+      <div class="story-bubble" onclick="alert('Viewing Alex story: New PR! Deadlift 180kg')">
+        <div class="story-ring story-ring-unseen"><div class="story-avatar">🏋️</div></div>
+        <span class="story-name">Alex</span>
+      </div>
+      <div class="story-bubble" onclick="alert('Viewing Sarah story: Morning yoga flow')">
+        <div class="story-ring story-ring-unseen"><div class="story-avatar">🧘</div></div>
+        <span class="story-name">Sarah</span>
+      </div>
+      <div class="story-bubble" onclick="alert('Viewing Mike story: 20km long run!')">
+        <div class="story-ring story-ring-unseen"><div class="story-avatar">🏃</div></div>
+        <span class="story-name">Mike</span>
+      </div>
+      <div class="story-bubble" onclick="alert('Viewing Jess story: Prep week 4 check-in')">
+        <div class="story-ring story-ring-seen"><div class="story-avatar">💪</div></div>
+        <span class="story-name">Jess</span>
+      </div>
+      <div class="story-bubble" onclick="alert('Viewing Omar story: 100 push-ups done')">
+        <div class="story-ring story-ring-seen"><div class="story-avatar">🥊</div></div>
+        <span class="story-name">Omar</span>
+      </div>
+    </div>
+
+    <!-- Community quick access -->
+    <a href="explore.html" class="card card-interactive" style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-5)">
+      <div style="width:40px;height:40px;border-radius:var(--radius-lg);background:var(--brand-dim);display:flex;align-items:center;justify-content:center;font-size:18px">🌍</div>
+      <div style="flex:1"><span class="text-body" style="font-weight:600">Community</span><br><span class="text-body-sm text-secondary">See what others are achieving</span></div>
+      <span class="text-tertiary" style="font-size:18px">›</span>
+    </a>
+
+    <!-- Streak -->
+    <div class="card" style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-5)">
+      <div style="width:44px;height:44px;border-radius:var(--radius-lg);background:var(--brand);display:flex;align-items:center;justify-content:center;font-size:20px">🔥</div>
+      <div><span class="text-body" style="font-weight:600" id="streak-text">0 Day Streak</span><br><span class="text-body-sm text-secondary">Complete a workout to start</span></div>
+    </div>
+
+    <!-- Week Calendar -->
+    <p class="text-overline" style="margin-bottom:var(--space-3)">This Week</p>
+    <div id="week-cal" style="display:flex;gap:var(--space-2);margin-bottom:var(--space-6)"></div>
+
+    <!-- Today's Workout -->
+    <p class="text-overline" style="margin-bottom:var(--space-3)">Today's Workout</p>
+    <div class="card" style="margin-bottom:var(--space-6)" id="today-workout">
+      <p class="text-body" style="font-weight:600;margin-bottom:var(--space-1)">No workout scheduled</p>
+      <p class="text-body-sm text-secondary" style="margin-bottom:var(--space-3)">Start a workout from the Workout tab</p>
+      <a href="workout.html" class="btn btn-primary btn-sm" style="width:auto;padding:0 var(--space-4)">Browse Workouts</a>
+    </div>
+
+    <!-- Nutrition -->
+    <p class="text-overline" style="margin-bottom:var(--space-3)">Today's Nutrition</p>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-3)">
+        <div>
+          <span class="text-heading-lg text-numeric" id="cal-eaten">0</span>
+          <span class="text-body-sm text-secondary" id="cal-goal"> / 2,100 kcal</span>
+        </div>
+        <div style="width:48px;height:48px;border-radius:50%;border:4px solid var(--border);border-top-color:var(--brand);display:flex;align-items:center;justify-content:center" id="cal-ring">
+          <span class="text-caption text-numeric" style="font-weight:700">0%</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:var(--space-4)">
+        <div style="flex:1;text-align:center"><p class="text-caption text-tertiary">PROTEIN</p><p class="text-body text-numeric" style="font-weight:600" id="m-protein">0g</p></div>
+        <div style="flex:1;text-align:center"><p class="text-caption text-tertiary">CARBS</p><p class="text-body text-numeric" style="font-weight:600" id="m-carbs">0g</p></div>
+        <div style="flex:1;text-align:center"><p class="text-caption text-tertiary">FATS</p><p class="text-body text-numeric" style="font-weight:600" id="m-fats">0g</p></div>
+      </div>
+    </div>
+  </div>
+  <nav class="tab-bar" id="tab-bar"></nav>
+</div>
+<script src="js/app.js"></script>
+<script>
+App.load();
+renderTabBar('dashboard');
+
+// Populate
+document.getElementById('greeting').textContent = App.getGreeting();
+document.getElementById('user-name').textContent = App.state.user.name || 'User';
+document.getElementById('streak-text').textContent = App.state.streak + ' Day Streak';
+document.getElementById('cal-goal').textContent = ' / ' + App.state.user.calorieTarget.toLocaleString() + ' kcal';
+
+// Nutrition
+const meals = App.getTodayMeals();
+const cal = meals.reduce((s,m) => s + m.calories, 0);
+const pct = Math.min(100, Math.round(cal / App.state.user.calorieTarget * 100));
+document.getElementById('cal-eaten').textContent = cal.toLocaleString();
+document.getElementById('cal-ring').innerHTML = `<span class="text-caption text-numeric" style="font-weight:700">${pct}%</span>`;
+document.getElementById('m-protein').textContent = meals.reduce((s,m) => s+(m.protein||0),0) + 'g';
+document.getElementById('m-carbs').textContent = meals.reduce((s,m) => s+(m.carbs||0),0) + 'g';
+document.getElementById('m-fats').textContent = meals.reduce((s,m) => s+(m.fats||0),0) + 'g';
+
+// Week Calendar
+const today = new Date();
+const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+let calHtml = '';
+for (let i = -2; i <= 4; i++) {
+  const d = new Date(today); d.setDate(today.getDate() + i);
+  const isToday = i === 0;
+  const bg = isToday ? 'background:var(--brand);color:var(--text-on-brand);' : 'background:var(--bg-card);';
+  calHtml += `<div style="flex:1;text-align:center;padding:var(--space-3) 0;border-radius:var(--radius-lg);${bg}"><div class="text-caption" style="${isToday?'color:var(--text-on-brand)':'color:var(--text-tertiary)'}">${days[d.getDay()]}</div><div class="text-body" style="font-weight:600">${d.getDate()}</div></div>`;
+}
+document.getElementById('week-cal').innerHTML = calHtml;
+</script>
+</body>
+</html>
