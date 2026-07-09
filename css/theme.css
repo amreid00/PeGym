@@ -46,7 +46,7 @@
 
 /* ===== DARK MODE ===== */
 [data-theme="dark"] {
-  --peak-brand: #188fb4fa;
+  --peak-brand: #000000;
   --peak-brand-dark: #198fb4;
   --peak-brand-dim: rgba(44, 191, 201, 0.12);
   --peak-brand-on: #000000;
